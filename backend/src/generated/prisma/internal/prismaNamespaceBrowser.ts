@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models'
-export type * from './prismaNamespace'
+export type * from '../models.js'
+export type * from './prismaNamespace.js'
 
 export const Decimal = runtime.Decimal
 
@@ -53,7 +53,9 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Plot: 'Plot',
-  CropCycle: 'CropCycle'
+  CropCycle: 'CropCycle',
+  FieldLog: 'FieldLog',
+  RiskAlert: 'RiskAlert'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -106,6 +108,34 @@ export const CropCycleScalarFieldEnum = {
 } as const
 
 export type CropCycleScalarFieldEnum = (typeof CropCycleScalarFieldEnum)[keyof typeof CropCycleScalarFieldEnum]
+
+
+export const FieldLogScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  date: 'date',
+  description: 'description',
+  quantity: 'quantity',
+  unit: 'unit',
+  createdAt: 'createdAt',
+  cropCycleId: 'cropCycleId'
+} as const
+
+export type FieldLogScalarFieldEnum = (typeof FieldLogScalarFieldEnum)[keyof typeof FieldLogScalarFieldEnum]
+
+
+export const RiskAlertScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  message: 'message',
+  level: 'level',
+  status: 'status',
+  createdAt: 'createdAt',
+  acknowledgedAt: 'acknowledgedAt',
+  cropCycleId: 'cropCycleId'
+} as const
+
+export type RiskAlertScalarFieldEnum = (typeof RiskAlertScalarFieldEnum)[keyof typeof RiskAlertScalarFieldEnum]
 
 
 export const SortOrder = {

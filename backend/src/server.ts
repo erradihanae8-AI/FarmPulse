@@ -4,6 +4,11 @@ import cors from "cors";
 import "dotenv/config";
 import { prisma } from "./config/prisma";
 import authRoutes from "./routes/auth.routes";
+import plotRoutes from "./routes/plot.routes";
+import cropCycleRoutes from "./routes/cropCycle.routes";
+import fieldLogRoutes from "./routes/fieldLog.routes";
+import riskAlertRoutes from "./routes/riskAlert.routes";
+
 
 // Initialize Express application
 const app = express();
@@ -12,7 +17,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
-
+app.use("/api/plots", plotRoutes);
+app.use("/api/crop-cycles", cropCycleRoutes);
+app.use("/api/field-logs", fieldLogRoutes);
+app.use("/api/risk-alerts", riskAlertRoutes);
 // Server port
 const PORT = process.env.PORT || 5000;
 

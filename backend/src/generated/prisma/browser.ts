@@ -13,10 +13,10 @@
  * 🟢 You can import this file directly.
  */
 
-import * as Prisma from './internal/prismaNamespaceBrowser'
+import * as Prisma from './internal/prismaNamespaceBrowser.js'
 export { Prisma }
-export * as $Enums from './enums'
-export * from './enums';
+export * as $Enums from './enums.js'
+export * from './enums.js';
 /**
  * Model User
  * 
@@ -32,3 +32,13 @@ export type Plot = Prisma.PlotModel
  * 
  */
 export type CropCycle = Prisma.CropCycleModel
+/**
+ * Model FieldLog
+ * 
+ */
+export type FieldLog = Prisma.FieldLogModel
+/**
+ * Model RiskAlert
+ * 
+ */
+export type RiskAlert = Prisma.RiskAlertModel

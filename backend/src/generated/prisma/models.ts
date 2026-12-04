@@ -8,7 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
-export type * from './models/Plot'
-export type * from './models/CropCycle'
-export type * from './commonInputTypes'
+export type * from './models/User.js'
+export type * from './models/Plot.js'
+export type * from './models/CropCycle.js'
+export type * from './models/FieldLog.js'
+export type * from './models/RiskAlert.js'
+export type * from './commonInputTypes.js'

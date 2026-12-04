@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums"
-import type * as Prisma from "../internal/prismaNamespace"
+import type * as $Enums from "../enums.js"
+import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model CropCycle
@@ -191,6 +191,8 @@ export type CropCycleWhereInput = {
   status?: Prisma.EnumCycleStatusFilter<"CropCycle"> | $Enums.CycleStatus
   plotId?: Prisma.StringFilter<"CropCycle"> | string
   plot?: Prisma.XOR<Prisma.PlotScalarRelationFilter, Prisma.PlotWhereInput>
+  fieldLogs?: Prisma.FieldLogListRelationFilter
+  riskAlerts?: Prisma.RiskAlertListRelationFilter
 }
 
 export type CropCycleOrderByWithRelationInput = {
@@ -201,6 +203,8 @@ export type CropCycleOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   plotId?: Prisma.SortOrder
   plot?: Prisma.PlotOrderByWithRelationInput
+  fieldLogs?: Prisma.FieldLogOrderByRelationAggregateInput
+  riskAlerts?: Prisma.RiskAlertOrderByRelationAggregateInput
 }
 
 export type CropCycleWhereUniqueInput = Prisma.AtLeast<{
@@ -214,6 +218,8 @@ export type CropCycleWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumCycleStatusFilter<"CropCycle"> | $Enums.CycleStatus
   plotId?: Prisma.StringFilter<"CropCycle"> | string
   plot?: Prisma.XOR<Prisma.PlotScalarRelationFilter, Prisma.PlotWhereInput>
+  fieldLogs?: Prisma.FieldLogListRelationFilter
+  riskAlerts?: Prisma.RiskAlertListRelationFilter
 }, "id">
 
 export type CropCycleOrderByWithAggregationInput = {
@@ -247,6 +253,8 @@ export type CropCycleCreateInput = {
   endDate?: Date | string | null
   status?: $Enums.CycleStatus
   plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
+  fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateInput = {
@@ -256,6 +264,8 @@ export type CropCycleUncheckedCreateInput = {
   endDate?: Date | string | null
   status?: $Enums.CycleStatus
   plotId: string
+  fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUpdateInput = {
@@ -265,6 +275,8 @@ export type CropCycleUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
+  fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateInput = {
@@ -274,6 +286,8 @@ export type CropCycleUncheckedUpdateInput = {
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plotId?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleCreateManyInput = {
@@ -339,6 +353,11 @@ export type CropCycleMinOrderByAggregateInput = {
   plotId?: Prisma.SortOrder
 }
 
+export type CropCycleScalarRelationFilter = {
+  is?: Prisma.CropCycleWhereInput
+  isNot?: Prisma.CropCycleWhereInput
+}
+
 export type CropCycleCreateNestedManyWithoutPlotInput = {
   create?: Prisma.XOR<Prisma.CropCycleCreateWithoutPlotInput, Prisma.CropCycleUncheckedCreateWithoutPlotInput> | Prisma.CropCycleCreateWithoutPlotInput[] | Prisma.CropCycleUncheckedCreateWithoutPlotInput[]
   connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutPlotInput | Prisma.CropCycleCreateOrConnectWithoutPlotInput[]
@@ -389,12 +408,42 @@ export type EnumCycleStatusFieldUpdateOperationsInput = {
   set?: $Enums.CycleStatus
 }
 
+export type CropCycleCreateNestedOneWithoutFieldLogsInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutFieldLogsInput, Prisma.CropCycleUncheckedCreateWithoutFieldLogsInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutFieldLogsInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+}
+
+export type CropCycleUpdateOneRequiredWithoutFieldLogsNestedInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutFieldLogsInput, Prisma.CropCycleUncheckedCreateWithoutFieldLogsInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutFieldLogsInput
+  upsert?: Prisma.CropCycleUpsertWithoutFieldLogsInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CropCycleUpdateToOneWithWhereWithoutFieldLogsInput, Prisma.CropCycleUpdateWithoutFieldLogsInput>, Prisma.CropCycleUncheckedUpdateWithoutFieldLogsInput>
+}
+
+export type CropCycleCreateNestedOneWithoutRiskAlertsInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedCreateWithoutRiskAlertsInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutRiskAlertsInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+}
+
+export type CropCycleUpdateOneRequiredWithoutRiskAlertsNestedInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedCreateWithoutRiskAlertsInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutRiskAlertsInput
+  upsert?: Prisma.CropCycleUpsertWithoutRiskAlertsInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CropCycleUpdateToOneWithWhereWithoutRiskAlertsInput, Prisma.CropCycleUpdateWithoutRiskAlertsInput>, Prisma.CropCycleUncheckedUpdateWithoutRiskAlertsInput>
+}
+
 export type CropCycleCreateWithoutPlotInput = {
   id?: string
   cropName: string
   startDate: Date | string
   endDate?: Date | string | null
   status?: $Enums.CycleStatus
+  fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateWithoutPlotInput = {
@@ -403,6 +452,8 @@ export type CropCycleUncheckedCreateWithoutPlotInput = {
   startDate: Date | string
   endDate?: Date | string | null
   status?: $Enums.CycleStatus
+  fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleCreateOrConnectWithoutPlotInput = {
@@ -443,6 +494,118 @@ export type CropCycleScalarWhereInput = {
   plotId?: Prisma.StringFilter<"CropCycle"> | string
 }
 
+export type CropCycleCreateWithoutFieldLogsInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
+  riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleUncheckedCreateWithoutFieldLogsInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plotId: string
+  riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleCreateOrConnectWithoutFieldLogsInput = {
+  where: Prisma.CropCycleWhereUniqueInput
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutFieldLogsInput, Prisma.CropCycleUncheckedCreateWithoutFieldLogsInput>
+}
+
+export type CropCycleUpsertWithoutFieldLogsInput = {
+  update: Prisma.XOR<Prisma.CropCycleUpdateWithoutFieldLogsInput, Prisma.CropCycleUncheckedUpdateWithoutFieldLogsInput>
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutFieldLogsInput, Prisma.CropCycleUncheckedCreateWithoutFieldLogsInput>
+  where?: Prisma.CropCycleWhereInput
+}
+
+export type CropCycleUpdateToOneWithWhereWithoutFieldLogsInput = {
+  where?: Prisma.CropCycleWhereInput
+  data: Prisma.XOR<Prisma.CropCycleUpdateWithoutFieldLogsInput, Prisma.CropCycleUncheckedUpdateWithoutFieldLogsInput>
+}
+
+export type CropCycleUpdateWithoutFieldLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
+  riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
+}
+
+export type CropCycleUncheckedUpdateWithoutFieldLogsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plotId?: Prisma.StringFieldUpdateOperationsInput | string
+  riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
+}
+
+export type CropCycleCreateWithoutRiskAlertsInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
+  fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleUncheckedCreateWithoutRiskAlertsInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plotId: string
+  fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleCreateOrConnectWithoutRiskAlertsInput = {
+  where: Prisma.CropCycleWhereUniqueInput
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedCreateWithoutRiskAlertsInput>
+}
+
+export type CropCycleUpsertWithoutRiskAlertsInput = {
+  update: Prisma.XOR<Prisma.CropCycleUpdateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedUpdateWithoutRiskAlertsInput>
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedCreateWithoutRiskAlertsInput>
+  where?: Prisma.CropCycleWhereInput
+}
+
+export type CropCycleUpdateToOneWithWhereWithoutRiskAlertsInput = {
+  where?: Prisma.CropCycleWhereInput
+  data: Prisma.XOR<Prisma.CropCycleUpdateWithoutRiskAlertsInput, Prisma.CropCycleUncheckedUpdateWithoutRiskAlertsInput>
+}
+
+export type CropCycleUpdateWithoutRiskAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
+  fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
+}
+
+export type CropCycleUncheckedUpdateWithoutRiskAlertsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plotId?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
+}
+
 export type CropCycleCreateManyPlotInput = {
   id?: string
   cropName: string
@@ -457,6 +620,8 @@ export type CropCycleUpdateWithoutPlotInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateWithoutPlotInput = {
@@ -465,6 +630,8 @@ export type CropCycleUncheckedUpdateWithoutPlotInput = {
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateManyWithoutPlotInput = {
@@ -476,6 +643,44 @@ export type CropCycleUncheckedUpdateManyWithoutPlotInput = {
 }
 
 
+/**
+ * Count Type CropCycleCountOutputType
+ */
+
+export type CropCycleCountOutputType = {
+  fieldLogs: number
+  riskAlerts: number
+}
+
+export type CropCycleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  fieldLogs?: boolean | CropCycleCountOutputTypeCountFieldLogsArgs
+  riskAlerts?: boolean | CropCycleCountOutputTypeCountRiskAlertsArgs
+}
+
+/**
+ * CropCycleCountOutputType without action
+ */
+export type CropCycleCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CropCycleCountOutputType
+   */
+  select?: Prisma.CropCycleCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CropCycleCountOutputType without action
+ */
+export type CropCycleCountOutputTypeCountFieldLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.FieldLogWhereInput
+}
+
+/**
+ * CropCycleCountOutputType without action
+ */
+export type CropCycleCountOutputTypeCountRiskAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RiskAlertWhereInput
+}
+
 
 export type CropCycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -485,6 +690,9 @@ export type CropCycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   status?: boolean
   plotId?: boolean
   plot?: boolean | Prisma.PlotDefaultArgs<ExtArgs>
+  fieldLogs?: boolean | Prisma.CropCycle$fieldLogsArgs<ExtArgs>
+  riskAlerts?: boolean | Prisma.CropCycle$riskAlertsArgs<ExtArgs>
+  _count?: boolean | Prisma.CropCycleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cropCycle"]>
 
 export type CropCycleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -519,6 +727,9 @@ export type CropCycleSelectScalar = {
 export type CropCycleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cropName" | "startDate" | "endDate" | "status" | "plotId", ExtArgs["result"]["cropCycle"]>
 export type CropCycleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plot?: boolean | Prisma.PlotDefaultArgs<ExtArgs>
+  fieldLogs?: boolean | Prisma.CropCycle$fieldLogsArgs<ExtArgs>
+  riskAlerts?: boolean | Prisma.CropCycle$riskAlertsArgs<ExtArgs>
+  _count?: boolean | Prisma.CropCycleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CropCycleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   plot?: boolean | Prisma.PlotDefaultArgs<ExtArgs>
@@ -531,6 +742,8 @@ export type $CropCyclePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "CropCycle"
   objects: {
     plot: Prisma.$PlotPayload<ExtArgs>
+    fieldLogs: Prisma.$FieldLogPayload<ExtArgs>[]
+    riskAlerts: Prisma.$RiskAlertPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -934,6 +1147,8 @@ readonly fields: CropCycleFieldRefs;
 export interface Prisma__CropCycleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   plot<T extends Prisma.PlotDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlotDefaultArgs<ExtArgs>>): Prisma.Prisma__PlotClient<runtime.Types.Result.GetResult<Prisma.$PlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  fieldLogs<T extends Prisma.CropCycle$fieldLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycle$fieldLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FieldLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  riskAlerts<T extends Prisma.CropCycle$riskAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycle$riskAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RiskAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1367,6 +1582,54 @@ export type CropCycleDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many CropCycles to delete.
    */
   limit?: number
+}
+
+/**
+ * CropCycle.fieldLogs
+ */
+export type CropCycle$fieldLogsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the FieldLog
+   */
+  select?: Prisma.FieldLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the FieldLog
+   */
+  omit?: Prisma.FieldLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.FieldLogInclude<ExtArgs> | null
+  where?: Prisma.FieldLogWhereInput
+  orderBy?: Prisma.FieldLogOrderByWithRelationInput | Prisma.FieldLogOrderByWithRelationInput[]
+  cursor?: Prisma.FieldLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.FieldLogScalarFieldEnum | Prisma.FieldLogScalarFieldEnum[]
+}
+
+/**
+ * CropCycle.riskAlerts
+ */
+export type CropCycle$riskAlertsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RiskAlert
+   */
+  select?: Prisma.RiskAlertSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RiskAlert
+   */
+  omit?: Prisma.RiskAlertOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RiskAlertInclude<ExtArgs> | null
+  where?: Prisma.RiskAlertWhereInput
+  orderBy?: Prisma.RiskAlertOrderByWithRelationInput | Prisma.RiskAlertOrderByWithRelationInput[]
+  cursor?: Prisma.RiskAlertWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RiskAlertScalarFieldEnum | Prisma.RiskAlertScalarFieldEnum[]
 }
 
 /**

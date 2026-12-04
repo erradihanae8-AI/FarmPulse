@@ -25,3 +25,31 @@ export const CycleStatus = {
 } as const
 
 export type CycleStatus = (typeof CycleStatus)[keyof typeof CycleStatus]
+
+
+export const LogType = {
+  PLANTING: 'PLANTING',
+  IRRIGATION: 'IRRIGATION',
+  INPUT: 'INPUT',
+  HARVEST: 'HARVEST'
+} as const
+
+export type LogType = (typeof LogType)[keyof typeof LogType]
+
+
+export const RiskLevel = {
+  INFO: 'INFO',
+  WATCH: 'WATCH',
+  HIGH_RISK: 'HIGH_RISK'
+} as const
+
+export type RiskLevel = (typeof RiskLevel)[keyof typeof RiskLevel]
+
+
+export const AlertStatus = {
+  OPEN: 'OPEN',
+  ACKNOWLEDGED: 'ACKNOWLEDGED',
+  RESOLVED: 'RESOLVED'
+} as const
+
+export type AlertStatus = (typeof AlertStatus)[keyof typeof AlertStatus]

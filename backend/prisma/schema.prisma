@@ -19,6 +19,23 @@ enum CycleStatus {
   COMPLETED
   CANCELLED
 }
+enum LogType {
+  PLANTING
+  IRRIGATION
+  INPUT
+  HARVEST
+}
+enum RiskLevel {
+  INFO
+  WATCH
+  HIGH_RISK
+}
+
+enum AlertStatus {
+  OPEN
+  ACKNOWLEDGED
+  RESOLVED
+}
 
 model User {
   id           String   @id @default(uuid())
@@ -53,4 +70,34 @@ model CropCycle {
 
   plotId    String
   plot      Plot        @relation(fields: [plotId], references: [id])
+  
+  fieldLogs FieldLog[]
+
+  riskAlerts RiskAlert[]
+}
+
+model FieldLog {
+  id          String   @id @default(uuid())
+  type        LogType
+  date        DateTime @default(now())
+  description String
+  quantity    Float?
+  unit        String?
+  createdAt   DateTime @default(now())
+
+  cropCycleId String
+  cropCycle   CropCycle @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+}
+
+model RiskAlert {
+  id              String      @id @default(uuid())
+  title           String
+  message         String
+  level           RiskLevel
+  status          AlertStatus @default(OPEN)
+  createdAt       DateTime    @default(now())
+  acknowledgedAt  DateTime?
+
+  cropCycleId     String
+  cropCycle       CropCycle   @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
 }
