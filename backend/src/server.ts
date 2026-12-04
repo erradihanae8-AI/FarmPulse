@@ -8,12 +8,13 @@ import plotRoutes from "./routes/plot.routes";
 import cropCycleRoutes from "./routes/cropCycle.routes";
 import fieldLogRoutes from "./routes/fieldLog.routes";
 import riskAlertRoutes from "./routes/riskAlert.routes";
+import weatherRoutes from "./routes/weather.routes";
 
 
-// Initialize Express application
+
 const app = express();
 
-// Middlewares
+
 app.use(cors());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
@@ -21,13 +22,14 @@ app.use("/api/plots", plotRoutes);
 app.use("/api/crop-cycles", cropCycleRoutes);
 app.use("/api/field-logs", fieldLogRoutes);
 app.use("/api/risk-alerts", riskAlertRoutes);
-// Server port
+app.use("/api/weather", weatherRoutes);
+
 const PORT = process.env.PORT || 5000;
 
-// Welcome endpoint
+
 app.get("/", (req, res) => {
   res.json({
-    message: "Welcome to FarmPulse API 🌱",
+    message: "Welcome to FarmPulse API ",
     status: "success"
   });
 });

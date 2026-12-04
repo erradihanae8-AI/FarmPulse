@@ -92,7 +92,9 @@ export const PlotScalarFieldEnum = {
   location: 'location',
   area: 'area',
   createdAt: 'createdAt',
-  ownerId: 'ownerId'
+  ownerId: 'ownerId',
+  latitude: 'latitude',
+  longitude: 'longitude'
 } as const
 
 export type PlotScalarFieldEnum = (typeof PlotScalarFieldEnum)[keyof typeof PlotScalarFieldEnum]

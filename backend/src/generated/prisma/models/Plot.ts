@@ -28,10 +28,14 @@ export type AggregatePlot = {
 
 export type PlotAvgAggregateOutputType = {
   area: number | null
+  latitude: number | null
+  longitude: number | null
 }
 
 export type PlotSumAggregateOutputType = {
   area: number | null
+  latitude: number | null
+  longitude: number | null
 }
 
 export type PlotMinAggregateOutputType = {
@@ -41,6 +45,8 @@ export type PlotMinAggregateOutputType = {
   area: number | null
   createdAt: Date | null
   ownerId: string | null
+  latitude: number | null
+  longitude: number | null
 }
 
 export type PlotMaxAggregateOutputType = {
@@ -50,6 +56,8 @@ export type PlotMaxAggregateOutputType = {
   area: number | null
   createdAt: Date | null
   ownerId: string | null
+  latitude: number | null
+  longitude: number | null
 }
 
 export type PlotCountAggregateOutputType = {
@@ -59,16 +67,22 @@ export type PlotCountAggregateOutputType = {
   area: number
   createdAt: number
   ownerId: number
+  latitude: number
+  longitude: number
   _all: number
 }
 
 
 export type PlotAvgAggregateInputType = {
   area?: true
+  latitude?: true
+  longitude?: true
 }
 
 export type PlotSumAggregateInputType = {
   area?: true
+  latitude?: true
+  longitude?: true
 }
 
 export type PlotMinAggregateInputType = {
@@ -78,6 +92,8 @@ export type PlotMinAggregateInputType = {
   area?: true
   createdAt?: true
   ownerId?: true
+  latitude?: true
+  longitude?: true
 }
 
 export type PlotMaxAggregateInputType = {
@@ -87,6 +103,8 @@ export type PlotMaxAggregateInputType = {
   area?: true
   createdAt?: true
   ownerId?: true
+  latitude?: true
+  longitude?: true
 }
 
 export type PlotCountAggregateInputType = {
@@ -96,6 +114,8 @@ export type PlotCountAggregateInputType = {
   area?: true
   createdAt?: true
   ownerId?: true
+  latitude?: true
+  longitude?: true
   _all?: true
 }
 
@@ -192,6 +212,8 @@ export type PlotGroupByOutputType = {
   area: number
   createdAt: Date
   ownerId: string
+  latitude: number | null
+  longitude: number | null
   _count: PlotCountAggregateOutputType | null
   _avg: PlotAvgAggregateOutputType | null
   _sum: PlotSumAggregateOutputType | null
@@ -224,6 +246,8 @@ export type PlotWhereInput = {
   area?: Prisma.FloatFilter<"Plot"> | number
   createdAt?: Prisma.DateTimeFilter<"Plot"> | Date | string
   ownerId?: Prisma.StringFilter<"Plot"> | string
+  latitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cropCycles?: Prisma.CropCycleListRelationFilter
 }
@@ -235,6 +259,8 @@ export type PlotOrderByWithRelationInput = {
   area?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   owner?: Prisma.UserOrderByWithRelationInput
   cropCycles?: Prisma.CropCycleOrderByRelationAggregateInput
 }
@@ -249,6 +275,8 @@ export type PlotWhereUniqueInput = Prisma.AtLeast<{
   area?: Prisma.FloatFilter<"Plot"> | number
   createdAt?: Prisma.DateTimeFilter<"Plot"> | Date | string
   ownerId?: Prisma.StringFilter<"Plot"> | string
+  latitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
   owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   cropCycles?: Prisma.CropCycleListRelationFilter
 }, "id">
@@ -260,6 +288,8 @@ export type PlotOrderByWithAggregationInput = {
   area?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrderInput | Prisma.SortOrder
+  longitude?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PlotCountOrderByAggregateInput
   _avg?: Prisma.PlotAvgOrderByAggregateInput
   _max?: Prisma.PlotMaxOrderByAggregateInput
@@ -277,6 +307,8 @@ export type PlotScalarWhereWithAggregatesInput = {
   area?: Prisma.FloatWithAggregatesFilter<"Plot"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Plot"> | Date | string
   ownerId?: Prisma.StringWithAggregatesFilter<"Plot"> | string
+  latitude?: Prisma.FloatNullableWithAggregatesFilter<"Plot"> | number | null
+  longitude?: Prisma.FloatNullableWithAggregatesFilter<"Plot"> | number | null
 }
 
 export type PlotCreateInput = {
@@ -285,6 +317,8 @@ export type PlotCreateInput = {
   location: string
   area: number
   createdAt?: Date | string
+  latitude?: number | null
+  longitude?: number | null
   owner: Prisma.UserCreateNestedOneWithoutPlotsInput
   cropCycles?: Prisma.CropCycleCreateNestedManyWithoutPlotInput
 }
@@ -296,6 +330,8 @@ export type PlotUncheckedCreateInput = {
   area: number
   createdAt?: Date | string
   ownerId: string
+  latitude?: number | null
+  longitude?: number | null
   cropCycles?: Prisma.CropCycleUncheckedCreateNestedManyWithoutPlotInput
 }
 
@@ -305,6 +341,8 @@ export type PlotUpdateInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   owner?: Prisma.UserUpdateOneRequiredWithoutPlotsNestedInput
   cropCycles?: Prisma.CropCycleUpdateManyWithoutPlotNestedInput
 }
@@ -316,6 +354,8 @@ export type PlotUncheckedUpdateInput = {
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cropCycles?: Prisma.CropCycleUncheckedUpdateManyWithoutPlotNestedInput
 }
 
@@ -326,6 +366,8 @@ export type PlotCreateManyInput = {
   area: number
   createdAt?: Date | string
   ownerId: string
+  latitude?: number | null
+  longitude?: number | null
 }
 
 export type PlotUpdateManyMutationInput = {
@@ -334,6 +376,8 @@ export type PlotUpdateManyMutationInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type PlotUncheckedUpdateManyInput = {
@@ -343,6 +387,8 @@ export type PlotUncheckedUpdateManyInput = {
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type PlotListRelationFilter = {
@@ -362,10 +408,14 @@ export type PlotCountOrderByAggregateInput = {
   area?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type PlotAvgOrderByAggregateInput = {
   area?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type PlotMaxOrderByAggregateInput = {
@@ -375,6 +425,8 @@ export type PlotMaxOrderByAggregateInput = {
   area?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type PlotMinOrderByAggregateInput = {
@@ -384,10 +436,14 @@ export type PlotMinOrderByAggregateInput = {
   area?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type PlotSumOrderByAggregateInput = {
   area?: Prisma.SortOrder
+  latitude?: Prisma.SortOrder
+  longitude?: Prisma.SortOrder
 }
 
 export type PlotScalarRelationFilter = {
@@ -445,6 +501,14 @@ export type FloatFieldUpdateOperationsInput = {
   divide?: number
 }
 
+export type NullableFloatFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type PlotCreateNestedOneWithoutCropCyclesInput = {
   create?: Prisma.XOR<Prisma.PlotCreateWithoutCropCyclesInput, Prisma.PlotUncheckedCreateWithoutCropCyclesInput>
   connectOrCreate?: Prisma.PlotCreateOrConnectWithoutCropCyclesInput
@@ -465,6 +529,8 @@ export type PlotCreateWithoutOwnerInput = {
   location: string
   area: number
   createdAt?: Date | string
+  latitude?: number | null
+  longitude?: number | null
   cropCycles?: Prisma.CropCycleCreateNestedManyWithoutPlotInput
 }
 
@@ -474,6 +540,8 @@ export type PlotUncheckedCreateWithoutOwnerInput = {
   location: string
   area: number
   createdAt?: Date | string
+  latitude?: number | null
+  longitude?: number | null
   cropCycles?: Prisma.CropCycleUncheckedCreateNestedManyWithoutPlotInput
 }
 
@@ -513,6 +581,8 @@ export type PlotScalarWhereInput = {
   area?: Prisma.FloatFilter<"Plot"> | number
   createdAt?: Prisma.DateTimeFilter<"Plot"> | Date | string
   ownerId?: Prisma.StringFilter<"Plot"> | string
+  latitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
+  longitude?: Prisma.FloatNullableFilter<"Plot"> | number | null
 }
 
 export type PlotCreateWithoutCropCyclesInput = {
@@ -521,6 +591,8 @@ export type PlotCreateWithoutCropCyclesInput = {
   location: string
   area: number
   createdAt?: Date | string
+  latitude?: number | null
+  longitude?: number | null
   owner: Prisma.UserCreateNestedOneWithoutPlotsInput
 }
 
@@ -531,6 +603,8 @@ export type PlotUncheckedCreateWithoutCropCyclesInput = {
   area: number
   createdAt?: Date | string
   ownerId: string
+  latitude?: number | null
+  longitude?: number | null
 }
 
 export type PlotCreateOrConnectWithoutCropCyclesInput = {
@@ -555,6 +629,8 @@ export type PlotUpdateWithoutCropCyclesInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   owner?: Prisma.UserUpdateOneRequiredWithoutPlotsNestedInput
 }
 
@@ -565,6 +641,8 @@ export type PlotUncheckedUpdateWithoutCropCyclesInput = {
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 export type PlotCreateManyOwnerInput = {
@@ -573,6 +651,8 @@ export type PlotCreateManyOwnerInput = {
   location: string
   area: number
   createdAt?: Date | string
+  latitude?: number | null
+  longitude?: number | null
 }
 
 export type PlotUpdateWithoutOwnerInput = {
@@ -581,6 +661,8 @@ export type PlotUpdateWithoutOwnerInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cropCycles?: Prisma.CropCycleUpdateManyWithoutPlotNestedInput
 }
 
@@ -590,6 +672,8 @@ export type PlotUncheckedUpdateWithoutOwnerInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   cropCycles?: Prisma.CropCycleUncheckedUpdateManyWithoutPlotNestedInput
 }
 
@@ -599,6 +683,8 @@ export type PlotUncheckedUpdateManyWithoutOwnerInput = {
   location?: Prisma.StringFieldUpdateOperationsInput | string
   area?: Prisma.FloatFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  latitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  longitude?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
 }
 
 
@@ -639,6 +725,8 @@ export type PlotSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   area?: boolean
   createdAt?: boolean
   ownerId?: boolean
+  latitude?: boolean
+  longitude?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cropCycles?: boolean | Prisma.Plot$cropCyclesArgs<ExtArgs>
   _count?: boolean | Prisma.PlotCountOutputTypeDefaultArgs<ExtArgs>
@@ -651,6 +739,8 @@ export type PlotSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   area?: boolean
   createdAt?: boolean
   ownerId?: boolean
+  latitude?: boolean
+  longitude?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plot"]>
 
@@ -661,6 +751,8 @@ export type PlotSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   area?: boolean
   createdAt?: boolean
   ownerId?: boolean
+  latitude?: boolean
+  longitude?: boolean
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["plot"]>
 
@@ -671,9 +763,11 @@ export type PlotSelectScalar = {
   area?: boolean
   createdAt?: boolean
   ownerId?: boolean
+  latitude?: boolean
+  longitude?: boolean
 }
 
-export type PlotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "location" | "area" | "createdAt" | "ownerId", ExtArgs["result"]["plot"]>
+export type PlotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "location" | "area" | "createdAt" | "ownerId" | "latitude" | "longitude", ExtArgs["result"]["plot"]>
 export type PlotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   cropCycles?: boolean | Prisma.Plot$cropCyclesArgs<ExtArgs>
@@ -699,6 +793,8 @@ export type $PlotPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     area: number
     createdAt: Date
     ownerId: string
+    latitude: number | null
+    longitude: number | null
   }, ExtArgs["result"]["plot"]>
   composites: {}
 }
@@ -1130,6 +1226,8 @@ export interface PlotFieldRefs {
   readonly area: Prisma.FieldRef<"Plot", 'Float'>
   readonly createdAt: Prisma.FieldRef<"Plot", 'DateTime'>
   readonly ownerId: Prisma.FieldRef<"Plot", 'String'>
+  readonly latitude: Prisma.FieldRef<"Plot", 'Float'>
+  readonly longitude: Prisma.FieldRef<"Plot", 'Float'>
 }
     
 

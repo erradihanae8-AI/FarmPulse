@@ -5,7 +5,20 @@ import { prisma } from "../config/prisma";
 // CREATE PLOT
 export const createPlot = async (req: Request, res: Response) => {
   try {
-    const { name, location, area } = req.body;
+    const { name, location, area, latitude, longitude } = req.body;
+
+    if (
+  typeof latitude !== "number" ||
+  typeof longitude !== "number" ||
+  latitude < -90 ||
+  latitude > 90 ||
+  longitude < -180 ||
+  longitude > 180
+) {
+  return res.status(400).json({
+    message: "Valid latitude and longitude are required"
+  });
+}
 
     if (
       typeof name !== "string" ||
@@ -22,13 +35,15 @@ export const createPlot = async (req: Request, res: Response) => {
     }
 
     const plot = await prisma.plot.create({
-      data: {
-        name: name.trim(),
-        location: location.trim(),
-        area,
-        ownerId: req.user!.userId
-      }
-    });
+  data: {
+    name,
+    location,
+    area,
+    latitude,
+    longitude,
+    ownerId: req.user!.userId
+  }
+});
 
     return res.status(201).json({
       message: "Plot created successfully",

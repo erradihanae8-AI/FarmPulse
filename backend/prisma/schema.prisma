@@ -59,6 +59,9 @@ model Plot {
   owner     User     @relation(fields: [ownerId], references: [id])
 
   cropCycles CropCycle[]
+
+  latitude  Float?
+  longitude Float?
 }
 
 model CropCycle {
