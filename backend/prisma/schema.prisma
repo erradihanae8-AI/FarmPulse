@@ -1,0 +1,56 @@
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  AGRONOMIST
+  GROWER
+}
+
+enum CycleStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(GROWER)
+  createdAt    DateTime @default(now())
+
+  plots        Plot[]
+}
+
+model Plot {
+  id        String   @id @default(uuid())
+  name      String
+  location  String
+  area      Float
+  createdAt DateTime @default(now())
+
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+
+  cropCycles CropCycle[]
+}
+
+model CropCycle {
+  id        String      @id @default(uuid())
+  cropName  String
+  startDate DateTime
+  endDate   DateTime?
+  status    CycleStatus @default(ACTIVE)
+
+  plotId    String
+  plot      Plot        @relation(fields: [plotId], references: [id])
+}
