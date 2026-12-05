@@ -9,6 +9,7 @@ import cropCycleRoutes from "./routes/cropCycle.routes";
 import fieldLogRoutes from "./routes/fieldLog.routes";
 import riskAlertRoutes from "./routes/riskAlert.routes";
 import weatherRoutes from "./routes/weather.routes";
+import riskAnalysisRoutes from "./routes/riskAnalysis.routes";
 
 
 
@@ -23,6 +24,7 @@ app.use("/api/crop-cycles", cropCycleRoutes);
 app.use("/api/field-logs", fieldLogRoutes);
 app.use("/api/risk-alerts", riskAlertRoutes);
 app.use("/api/weather", weatherRoutes);
+app.use("/api/risk-analysis", riskAnalysisRoutes);
 
 const PORT = process.env.PORT || 5000;
 
@@ -34,7 +36,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Health check endpoint
+
 app.get("/api/health", (req, res) => {
   res.json({
     status: "OK",
