@@ -101,6 +101,8 @@ model RiskAlert {
   createdAt       DateTime    @default(now())
   acknowledgedAt  DateTime?
 
+  details         Json?
+
   cropCycleId     String
   cropCycle       CropCycle   @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
 }

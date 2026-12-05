@@ -10,6 +10,7 @@ import fieldLogRoutes from "./routes/fieldLog.routes";
 import riskAlertRoutes from "./routes/riskAlert.routes";
 import weatherRoutes from "./routes/weather.routes";
 import riskAnalysisRoutes from "./routes/riskAnalysis.routes";
+import aiRoutes from "./routes/ai.routes";
 
 
 
@@ -25,6 +26,7 @@ app.use("/api/field-logs", fieldLogRoutes);
 app.use("/api/risk-alerts", riskAlertRoutes);
 app.use("/api/weather", weatherRoutes);
 app.use("/api/risk-analysis", riskAnalysisRoutes);
+app.use("/api/ai", aiRoutes);
 
 const PORT = process.env.PORT || 5000;
 

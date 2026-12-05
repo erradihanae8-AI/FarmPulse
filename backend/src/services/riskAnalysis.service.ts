@@ -1,9 +1,18 @@
 
 import { prisma } from "../config/prisma";
 import { getWeather } from "./weather.service";
+import { analyzeRisk } from "./ai.service";
+
+interface AIRiskResult {
+  risk_level: "INFO" | "WATCH" | "HIGH_RISK";
+  summary: string;
+  risk_factors: string[];
+  recommendations: string[];
+  disclaimer: string;
+}
 
 export const analyzeWeatherRisks = async (plotId: string) => {
-  // 1. Find the plot and its active crop cycles
+  // 1. Retrieve plot and active crop cycles
   const plot = await prisma.plot.findUnique({
     where: { id: plotId },
     include: {
@@ -21,19 +30,19 @@ export const analyzeWeatherRisks = async (plotId: string) => {
     throw new Error("Plot coordinates are missing");
   }
 
-  // 2. Retrieve current weather
+  // 2. Retrieve weather data
   const weather = await getWeather(
     plot.latitude,
     plot.longitude
   );
 
-  const alerts = [];
-
   const temperature = weather.current.temperature_2m;
   const precipitation = weather.current.precipitation;
   const humidity = weather.current.relative_humidity_2m;
 
-  // 3. Example demonstration rules
+  // 3. Existing rule-based risk detection
+  const alerts = [];
+
   if (temperature >= 38) {
     alerts.push({
       title: "High Temperature Warning",
@@ -64,13 +73,11 @@ export const analyzeWeatherRisks = async (plotId: string) => {
     });
   }
 
-  // 4. Save alerts for active crop cycles
   const createdAlerts = [];
 
+  // 4. Save rule-based alerts
   for (const cycle of plot.cropCycles) {
     for (const alert of alerts) {
-
-      // Avoid duplicate open alerts with the same title
       const existingAlert = await prisma.riskAlert.findFirst({
         where: {
           cropCycleId: cycle.id,
@@ -94,11 +101,72 @@ export const analyzeWeatherRisks = async (plotId: string) => {
     }
   }
 
+  // 5. AI risk analysis for each active crop cycle
+  const aiAnalyses = [];
+
+  for (const cycle of plot.cropCycles) {
+    const aiResponse = await analyzeRisk({
+      crop_name: cycle.cropName,
+      temperature,
+      humidity,
+      precipitation,
+      growth_stage: "Not specified"
+    }) as {
+      status?: string;
+      result?: AIRiskResult;
+    };
+
+    const aiResult = aiResponse?.result;
+
+    if (!aiResult) {
+      throw new Error("Invalid AI risk analysis response");
+    }
+
+    const validLevels = ["INFO", "WATCH", "HIGH_RISK"];
+
+    if (!validLevels.includes(aiResult.risk_level)) {
+      throw new Error("Invalid AI risk level");
+    }
+
+    // Avoid duplicate AI alerts
+    const aiTitle = `${cycle.cropName} AI Risk Assessment`;
+
+    const existingAIAlert = await prisma.riskAlert.findFirst({
+      where: {
+        cropCycleId: cycle.id,
+        title: aiTitle,
+        status: {
+          in: ["OPEN", "ACKNOWLEDGED"]
+        }
+      }
+    });
+
+    if (!existingAIAlert) {
+      const newAIAlert = await prisma.riskAlert.create({
+        data: {
+          title: aiTitle,
+          message: aiResult.summary,
+          level: aiResult.risk_level,
+          details: JSON.parse(JSON.stringify(aiResult)),
+          cropCycleId: cycle.id
+        }
+      });
+
+      createdAlerts.push(newAIAlert);
+    }
+
+    aiAnalyses.push({
+      crop: cycle.cropName,
+      ...aiResult
+    });
+  }
+
   return {
     plot: plot.name,
     weather,
     detectedRisks: alerts.length,
     createdAlerts: createdAlerts.length,
-    alerts: createdAlerts
+    alerts: createdAlerts,
+    aiAnalyses
   };
 };

@@ -54,6 +54,7 @@ export type RiskAlertCountAggregateOutputType = {
   status: number
   createdAt: number
   acknowledgedAt: number
+  details: number
   cropCycleId: number
   _all: number
 }
@@ -89,6 +90,7 @@ export type RiskAlertCountAggregateInputType = {
   status?: true
   createdAt?: true
   acknowledgedAt?: true
+  details?: true
   cropCycleId?: true
   _all?: true
 }
@@ -173,6 +175,7 @@ export type RiskAlertGroupByOutputType = {
   status: $Enums.AlertStatus
   createdAt: Date
   acknowledgedAt: Date | null
+  details: runtime.JsonValue | null
   cropCycleId: string
   _count: RiskAlertCountAggregateOutputType | null
   _min: RiskAlertMinAggregateOutputType | null
@@ -205,6 +208,7 @@ export type RiskAlertWhereInput = {
   status?: Prisma.EnumAlertStatusFilter<"RiskAlert"> | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFilter<"RiskAlert"> | Date | string
   acknowledgedAt?: Prisma.DateTimeNullableFilter<"RiskAlert"> | Date | string | null
+  details?: Prisma.JsonNullableFilter<"RiskAlert">
   cropCycleId?: Prisma.StringFilter<"RiskAlert"> | string
   cropCycle?: Prisma.XOR<Prisma.CropCycleScalarRelationFilter, Prisma.CropCycleWhereInput>
 }
@@ -217,6 +221,7 @@ export type RiskAlertOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  details?: Prisma.SortOrderInput | Prisma.SortOrder
   cropCycleId?: Prisma.SortOrder
   cropCycle?: Prisma.CropCycleOrderByWithRelationInput
 }
@@ -232,6 +237,7 @@ export type RiskAlertWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumAlertStatusFilter<"RiskAlert"> | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFilter<"RiskAlert"> | Date | string
   acknowledgedAt?: Prisma.DateTimeNullableFilter<"RiskAlert"> | Date | string | null
+  details?: Prisma.JsonNullableFilter<"RiskAlert">
   cropCycleId?: Prisma.StringFilter<"RiskAlert"> | string
   cropCycle?: Prisma.XOR<Prisma.CropCycleScalarRelationFilter, Prisma.CropCycleWhereInput>
 }, "id">
@@ -244,6 +250,7 @@ export type RiskAlertOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  details?: Prisma.SortOrderInput | Prisma.SortOrder
   cropCycleId?: Prisma.SortOrder
   _count?: Prisma.RiskAlertCountOrderByAggregateInput
   _max?: Prisma.RiskAlertMaxOrderByAggregateInput
@@ -261,6 +268,7 @@ export type RiskAlertScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumAlertStatusWithAggregatesFilter<"RiskAlert"> | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"RiskAlert"> | Date | string
   acknowledgedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"RiskAlert"> | Date | string | null
+  details?: Prisma.JsonNullableWithAggregatesFilter<"RiskAlert">
   cropCycleId?: Prisma.StringWithAggregatesFilter<"RiskAlert"> | string
 }
 
@@ -272,6 +280,7 @@ export type RiskAlertCreateInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycle: Prisma.CropCycleCreateNestedOneWithoutRiskAlertsInput
 }
 
@@ -283,6 +292,7 @@ export type RiskAlertUncheckedCreateInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycleId: string
 }
 
@@ -294,6 +304,7 @@ export type RiskAlertUpdateInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycle?: Prisma.CropCycleUpdateOneRequiredWithoutRiskAlertsNestedInput
 }
 
@@ -305,6 +316,7 @@ export type RiskAlertUncheckedUpdateInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -316,6 +328,7 @@ export type RiskAlertCreateManyInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycleId: string
 }
 
@@ -327,6 +340,7 @@ export type RiskAlertUpdateManyMutationInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertUncheckedUpdateManyInput = {
@@ -337,6 +351,7 @@ export type RiskAlertUncheckedUpdateManyInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   cropCycleId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -358,6 +373,7 @@ export type RiskAlertCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   acknowledgedAt?: Prisma.SortOrder
+  details?: Prisma.SortOrder
   cropCycleId?: Prisma.SortOrder
 }
 
@@ -441,6 +457,7 @@ export type RiskAlertCreateWithoutCropCycleInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertUncheckedCreateWithoutCropCycleInput = {
@@ -451,6 +468,7 @@ export type RiskAlertUncheckedCreateWithoutCropCycleInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertCreateOrConnectWithoutCropCycleInput = {
@@ -490,6 +508,7 @@ export type RiskAlertScalarWhereInput = {
   status?: Prisma.EnumAlertStatusFilter<"RiskAlert"> | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFilter<"RiskAlert"> | Date | string
   acknowledgedAt?: Prisma.DateTimeNullableFilter<"RiskAlert"> | Date | string | null
+  details?: Prisma.JsonNullableFilter<"RiskAlert">
   cropCycleId?: Prisma.StringFilter<"RiskAlert"> | string
 }
 
@@ -501,6 +520,7 @@ export type RiskAlertCreateManyCropCycleInput = {
   status?: $Enums.AlertStatus
   createdAt?: Date | string
   acknowledgedAt?: Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertUpdateWithoutCropCycleInput = {
@@ -511,6 +531,7 @@ export type RiskAlertUpdateWithoutCropCycleInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertUncheckedUpdateWithoutCropCycleInput = {
@@ -521,6 +542,7 @@ export type RiskAlertUncheckedUpdateWithoutCropCycleInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 export type RiskAlertUncheckedUpdateManyWithoutCropCycleInput = {
@@ -531,6 +553,7 @@ export type RiskAlertUncheckedUpdateManyWithoutCropCycleInput = {
   status?: Prisma.EnumAlertStatusFieldUpdateOperationsInput | $Enums.AlertStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   acknowledgedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  details?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
 }
 
 
@@ -543,6 +566,7 @@ export type RiskAlertSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   status?: boolean
   createdAt?: boolean
   acknowledgedAt?: boolean
+  details?: boolean
   cropCycleId?: boolean
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["riskAlert"]>
@@ -555,6 +579,7 @@ export type RiskAlertSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   status?: boolean
   createdAt?: boolean
   acknowledgedAt?: boolean
+  details?: boolean
   cropCycleId?: boolean
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["riskAlert"]>
@@ -567,6 +592,7 @@ export type RiskAlertSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   status?: boolean
   createdAt?: boolean
   acknowledgedAt?: boolean
+  details?: boolean
   cropCycleId?: boolean
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["riskAlert"]>
@@ -579,10 +605,11 @@ export type RiskAlertSelectScalar = {
   status?: boolean
   createdAt?: boolean
   acknowledgedAt?: boolean
+  details?: boolean
   cropCycleId?: boolean
 }
 
-export type RiskAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "message" | "level" | "status" | "createdAt" | "acknowledgedAt" | "cropCycleId", ExtArgs["result"]["riskAlert"]>
+export type RiskAlertOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "message" | "level" | "status" | "createdAt" | "acknowledgedAt" | "details" | "cropCycleId", ExtArgs["result"]["riskAlert"]>
 export type RiskAlertInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }
@@ -606,6 +633,7 @@ export type $RiskAlertPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     status: $Enums.AlertStatus
     createdAt: Date
     acknowledgedAt: Date | null
+    details: runtime.JsonValue | null
     cropCycleId: string
   }, ExtArgs["result"]["riskAlert"]>
   composites: {}
@@ -1038,6 +1066,7 @@ export interface RiskAlertFieldRefs {
   readonly status: Prisma.FieldRef<"RiskAlert", 'AlertStatus'>
   readonly createdAt: Prisma.FieldRef<"RiskAlert", 'DateTime'>
   readonly acknowledgedAt: Prisma.FieldRef<"RiskAlert", 'DateTime'>
+  readonly details: Prisma.FieldRef<"RiskAlert", 'Json'>
   readonly cropCycleId: Prisma.FieldRef<"RiskAlert", 'String'>
 }
     
