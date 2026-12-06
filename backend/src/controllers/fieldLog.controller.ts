@@ -3,6 +3,8 @@ import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
 import { LogType } from "../generated/prisma/client";
 
+const validLogTypes = Object.values(LogType);
+
 // CREATE FIELD LOG
 export const createFieldLog = async (req: Request, res: Response) => {
   try {
@@ -12,70 +14,90 @@ export const createFieldLog = async (req: Request, res: Response) => {
       description,
       quantity,
       unit,
-      cropCycleId
+      cropCycleId,
     } = req.body;
 
-    // Validate required fields
-    const validTypes = ["PLANTING", "IRRIGATION", "INPUT", "HARVEST"];
+    // Validate activity type
+    if (!validLogTypes.includes(type)) {
+      return res.status(400).json({
+        message: "Invalid activity type.",
+      });
+    }
 
+    // Validate description
     if (
-      typeof type !== "string" ||
-      !validTypes.includes(type) ||
       typeof description !== "string" ||
-      !description.trim() ||
+      !description.trim()
+    ) {
+      return res.status(400).json({
+        message: "Description is required.",
+      });
+    }
+
+    // Validate crop cycle ID
+    if (
       typeof cropCycleId !== "string" ||
       !cropCycleId.trim()
     ) {
       return res.status(400).json({
-        message: "Valid type, description and cropCycleId are required"
+        message: "Crop cycle ID is required.",
       });
     }
 
     // Validate date
-    let parsedDate: Date | undefined;
-
     if (date !== undefined) {
-      if (typeof date !== "string" || Number.isNaN(new Date(date).getTime())) {
+      if (
+        typeof date !== "string" ||
+        isNaN(new Date(date).getTime())
+      ) {
         return res.status(400).json({
-          message: "Invalid date"
+          message: "Invalid date.",
         });
       }
-
-      parsedDate = new Date(date);
     }
 
-    // Validate quantity
+    // Validate quantity (null is allowed)
     if (
       quantity !== undefined &&
-      (typeof quantity !== "number" ||
+      quantity !== null &&
+      (
+        typeof quantity !== "number" ||
         !Number.isFinite(quantity) ||
-        quantity <= 0)
+        quantity <= 0
+      )
     ) {
       return res.status(400).json({
-        message: "Quantity must be a positive number"
+        message: "Quantity must be a positive number.",
       });
     }
 
-    // Validate unit
-    if (unit !== undefined && (typeof unit !== "string" || !unit.trim())) {
+    // Validate unit (null is allowed)
+    if (
+      unit !== undefined &&
+      unit !== null &&
+      (
+        typeof unit !== "string" ||
+        !unit.trim()
+      )
+    ) {
       return res.status(400).json({
-        message: "Invalid unit"
+        message: "Unit must be a non-empty string.",
       });
     }
 
-    // Check that the crop cycle belongs to the authenticated grower
+    // Check crop cycle ownership
     const cropCycle = await prisma.cropCycle.findFirst({
       where: {
         id: cropCycleId,
         plot: {
-          ownerId: req.user!.userId
-        }
-      }
+          ownerId: req.user!.userId,
+        },
+      },
     });
 
     if (!cropCycle) {
       return res.status(404).json({
-        message: "Crop cycle not found"
+        message: "Crop cycle not found.",
       });
     }
 
@@ -83,27 +105,34 @@ export const createFieldLog = async (req: Request, res: Response) => {
     const fieldLog = await prisma.fieldLog.create({
       data: {
         type: type as LogType,
-        ...(parsedDate && { date: parsedDate }),
         description: description.trim(),
-        ...(quantity !== undefined && { quantity }),
-        ...(unit !== undefined && { unit: unit.trim() }),
-        cropCycleId
-      }
+        date: date ? new Date(date) : new Date(),
+        quantity: quantity ?? null,
+        unit: unit?.trim() || null,
+        cropCycleId,
+      },
+      include: {
+        cropCycle: {
+          include: {
+            plot: true,
+          },
+        },
+      },
     });
 
     return res.status(201).json({
-      message: "Field log created successfully",
-      fieldLog
+      message: "Field log created successfully.",
+      fieldLog,
     });
-
   } catch (error) {
     console.error("Create field log error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error.",
     });
   }
 };
+
 
 // GET ALL FIELD LOGS
 export const getFieldLogs = async (req: Request, res: Response) => {
@@ -112,41 +141,43 @@ export const getFieldLogs = async (req: Request, res: Response) => {
       where: {
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
+            ownerId: req.user!.userId,
+          },
+        },
       },
       include: {
         cropCycle: {
           include: {
-            plot: true
-          }
-        }
+            plot: true,
+          },
+        },
       },
       orderBy: {
-        date: "desc"
-      }
+        date: "desc",
+      },
     });
 
-    return res.status(200).json({ fieldLogs });
-
+    return res.status(200).json({
+      fieldLogs,
+    });
   } catch (error) {
     console.error("Get field logs error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error.",
     });
   }
 };
 
+
 // GET FIELD LOG BY ID
 export const getFieldLogById = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
-    if (typeof id !== "string") {
+    if (!id) {
       return res.status(400).json({
-        message: "Invalid field log ID"
+        message: "Field log ID is required.",
       });
     }
 
@@ -155,126 +186,192 @@ export const getFieldLogById = async (req: Request, res: Response) => {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
+            ownerId: req.user!.userId,
+          },
+        },
       },
       include: {
         cropCycle: {
           include: {
-            plot: true
-          }
-        }
-      }
+            plot: true,
+          },
+        },
+      },
     });
 
     if (!fieldLog) {
       return res.status(404).json({
-        message: "Field log not found"
+        message: "Field log not found.",
       });
     }
 
-    return res.status(200).json({ fieldLog });
-
+    return res.status(200).json({
+      fieldLog,
+    });
   } catch (error) {
-    console.error("Get field log error:", error);
+    console.error("Get field log by ID error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error.",
     });
   }
 };
 
+
 // UPDATE FIELD LOG
 export const updateFieldLog = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
-    if (typeof id !== "string") {
+    const {
+      type,
+      date,
+      description,
+      quantity,
+      unit,
+    } = req.body;
+
+    if (!id) {
       return res.status(400).json({
-        message: "Invalid field log ID"
+        message: "Field log ID is required.",
       });
     }
 
-    const { type, date, description, quantity, unit } = req.body;
-
-    if (
-      type === undefined &&
-      date === undefined &&
-      description === undefined &&
-      quantity === undefined &&
-      unit === undefined
-    ) {
-      return res.status(400).json({
-        message: "At least one field is required"
-      });
-    }
-
-    const validTypes = ["PLANTING", "IRRIGATION", "INPUT", "HARVEST"];
-
-    if (type !== undefined &&
-        (typeof type !== "string" || !validTypes.includes(type))) {
-      return res.status(400).json({ message: "Invalid type" });
-    }
-
-    if (date !== undefined &&
-        (typeof date !== "string" || Number.isNaN(new Date(date).getTime()))) {
-      return res.status(400).json({ message: "Invalid date" });
-    }
-
-    if (description !== undefined &&
-        (typeof description !== "string" || !description.trim())) {
-      return res.status(400).json({ message: "Invalid description" });
-    }
-
-    if (quantity !== undefined &&
-        (typeof quantity !== "number" || !Number.isFinite(quantity) || quantity <= 0)) {
-      return res.status(400).json({ message: "Invalid quantity" });
-    }
-
-    if (unit !== undefined &&
-        (typeof unit !== "string" || !unit.trim())) {
-      return res.status(400).json({ message: "Invalid unit" });
-    }
-
+    // Check field log ownership
     const existingLog = await prisma.fieldLog.findFirst({
       where: {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
-      }
+            ownerId: req.user!.userId,
+          },
+        },
+      },
     });
 
     if (!existingLog) {
       return res.status(404).json({
-        message: "Field log not found"
+        message: "Field log not found.",
       });
     }
 
-    const fieldLog = await prisma.fieldLog.update({
-      where: { id },
-      data: {
-        ...(type !== undefined && { type: type as LogType }),
-        ...(date !== undefined && { date: new Date(date) }),
-        ...(description !== undefined && { description: description.trim() }),
-        ...(quantity !== undefined && { quantity }),
-        ...(unit !== undefined && { unit: unit.trim() })
+    // Validate activity type
+    if (
+      type !== undefined &&
+      !validLogTypes.includes(type)
+    ) {
+      return res.status(400).json({
+        message: "Invalid activity type.",
+      });
+    }
+
+    // Validate description
+    if (
+      description !== undefined &&
+      (
+        typeof description !== "string" ||
+        !description.trim()
+      )
+    ) {
+      return res.status(400).json({
+        message: "Description cannot be empty.",
+      });
+    }
+
+    // Validate date
+    if (date !== undefined) {
+      if (
+        typeof date !== "string" ||
+        isNaN(new Date(date).getTime())
+      ) {
+        return res.status(400).json({
+          message: "Invalid date.",
+        });
       }
+    }
+
+    // Validate quantity (null is allowed)
+    if (
+      quantity !== undefined &&
+      quantity !== null &&
+      (
+        typeof quantity !== "number" ||
+        !Number.isFinite(quantity) ||
+        quantity <= 0
+      )
+    ) {
+      return res.status(400).json({
+        message: "Quantity must be a positive number.",
+      });
+    }
+
+    // Validate unit (null is allowed)
+    if (
+      unit !== undefined &&
+      unit !== null &&
+      (
+        typeof unit !== "string" ||
+        !unit.trim()
+      )
+    ) {
+      return res.status(400).json({
+        message: "Unit must be a non-empty string.",
+      });
+    }
+
+    // Prepare update data
+    const updateData: {
+      type?: LogType;
+      date?: Date;
+      description?: string;
+      quantity?: number | null;
+      unit?: string | null;
+    } = {};
+
+    if (type !== undefined) {
+      updateData.type = type as LogType;
+    }
+
+    if (date !== undefined) {
+      updateData.date = new Date(date);
+    }
+
+    if (description !== undefined) {
+      updateData.description = description.trim();
+    }
+
+    if (quantity !== undefined) {
+      updateData.quantity = quantity;
+    }
+
+    if (unit !== undefined) {
+      updateData.unit = unit?.trim() || null;
+    }
+
+    // Update field log
+    const updatedFieldLog = await prisma.fieldLog.update({
+      where: {
+        id,
+      },
+      data: updateData,
+      include: {
+        cropCycle: {
+          include: {
+            plot: true,
+          },
+        },
+      },
     });
 
     return res.status(200).json({
-      message: "Field log updated successfully",
-      fieldLog
+      message: "Field log updated successfully.",
+      fieldLog: updatedFieldLog,
     });
-
   } catch (error) {
     console.error("Update field log error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error.",
     });
   }
 };
@@ -283,45 +380,46 @@ export const updateFieldLog = async (req: Request, res: Response) => {
 // DELETE FIELD LOG
 export const deleteFieldLog = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
-    if (typeof id !== "string") {
+    if (!id) {
       return res.status(400).json({
-        message: "Invalid field log ID"
+        message: "Field log ID is required.",
       });
     }
 
+    // Check field log ownership
     const existingLog = await prisma.fieldLog.findFirst({
       where: {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
-      }
+            ownerId: req.user!.userId,
+          },
+        },
+      },
     });
 
     if (!existingLog) {
       return res.status(404).json({
-        message: "Field log not found"
+        message: "Field log not found.",
       });
     }
 
     await prisma.fieldLog.delete({
-      where: { id }
+      where: {
+        id,
+      },
     });
 
     return res.status(200).json({
-      message: "Field log deleted successfully"
+      message: "Field log deleted successfully.",
     });
-
   } catch (error) {
     console.error("Delete field log error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error.",
     });
   }
 };
-

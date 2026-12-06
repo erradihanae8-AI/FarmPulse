@@ -1,0 +1,25 @@
+FarmPulse Backend - Dependencies
+
+Production dependencies:
+express
+cors
+dotenv
+@prisma/client
+@prisma/adapter-pg
+pg
+
+Development dependencies:
+typescript
+tsx
+prisma
+@types/node
+@types/express
+@types/cors
+@types/pg
+
+Service-ai dependencies:
+Flask
+Flask-CORS
+Pydantic
+python-dotenv
+Groq

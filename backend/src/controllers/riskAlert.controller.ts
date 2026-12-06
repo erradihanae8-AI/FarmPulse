@@ -1,5 +1,10 @@
+
 import { Request, Response } from "express";
 import { prisma } from "../config/prisma";
+
+// Valid values
+const VALID_LEVELS = ["INFO", "WATCH", "HIGH_RISK"];
+const VALID_STATUSES = ["OPEN", "ACKNOWLEDGED", "RESOLVED"];
 
 // GET ALL RISK ALERTS
 export const getRiskAlerts = async (req: Request, res: Response) => {
@@ -8,32 +13,31 @@ export const getRiskAlerts = async (req: Request, res: Response) => {
       where: {
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
+            ownerId: req.user!.userId,
+          },
+        },
       },
       include: {
         cropCycle: {
           include: {
-            plot: true
-          }
-        }
+            plot: true,
+          },
+        },
       },
       orderBy: {
-        createdAt: "desc"
-      }
+        createdAt: "desc",
+      },
     });
 
     return res.status(200).json({
       count: riskAlerts.length,
-      riskAlerts
+      riskAlerts,
     });
-
   } catch (error) {
     console.error("Get risk alerts error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error",
     });
   }
 };
@@ -41,11 +45,11 @@ export const getRiskAlerts = async (req: Request, res: Response) => {
 // GET RISK ALERT BY ID
 export const getRiskAlertById = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
-    if (typeof id !== "string") {
+    if (!id || typeof id !== "string") {
       return res.status(400).json({
-        message: "Invalid alert ID"
+        message: "Invalid alert ID",
       });
     }
 
@@ -54,88 +58,106 @@ export const getRiskAlertById = async (req: Request, res: Response) => {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
+            ownerId: req.user!.userId,
+          },
+        },
       },
       include: {
         cropCycle: {
           include: {
-            plot: true
-          }
-        }
-      }
+            plot: true,
+          },
+        },
+      },
     });
 
     if (!riskAlert) {
       return res.status(404).json({
-        message: "Risk alert not found"
+        message: "Risk alert not found",
       });
     }
 
-    return res.status(200).json({ riskAlert });
-
+    return res.status(200).json({
+      riskAlert,
+    });
   } catch (error) {
     console.error("Get risk alert error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error",
     });
   }
 };
+
 // CREATE RISK ALERT
 export const createRiskAlert = async (req: Request, res: Response) => {
   try {
     const { title, message, level, cropCycleId } = req.body;
 
-    if (!title || !message || !level || !cropCycleId) {
+    // Validate required fields
+    if (
+      typeof title !== "string" ||
+      !title.trim() ||
+      typeof message !== "string" ||
+      !message.trim() ||
+      typeof cropCycleId !== "string" ||
+      !cropCycleId.trim() ||
+      typeof level !== "string"
+    ) {
       return res.status(400).json({
-        message: "All fields are required"
+        message: "Title, message, level and cropCycleId are required",
       });
     }
 
-    const validLevels = ["INFO", "WATCH", "HIGH_RISK"];
-
-    if (!validLevels.includes(level)) {
+    // Validate risk level
+    if (!VALID_LEVELS.includes(level)) {
       return res.status(400).json({
-        message: "Invalid risk level"
+        message: "Invalid risk level",
       });
     }
 
+    // Check crop cycle ownership
     const cropCycle = await prisma.cropCycle.findFirst({
       where: {
         id: cropCycleId,
         plot: {
-          ownerId: req.user!.userId
-        }
-      }
+          ownerId: req.user!.userId,
+        },
+      },
     });
 
     if (!cropCycle) {
       return res.status(404).json({
-        message: "Crop cycle not found"
+        message: "Crop cycle not found",
       });
     }
 
+    // Create alert
     const riskAlert = await prisma.riskAlert.create({
       data: {
-        title,
-        message,
-        level,
-        cropCycleId
-      }
+        title: title.trim(),
+        message: message.trim(),
+        level: level as "INFO" | "WATCH" | "HIGH_RISK",
+        cropCycleId,
+      },
+      include: {
+        cropCycle: {
+          include: {
+            plot: true,
+          },
+        },
+      },
     });
 
     return res.status(201).json({
       message: "Risk alert created successfully",
-      riskAlert
+      riskAlert,
     });
-
   } catch (error) {
     console.error("Create risk alert error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error",
     });
   }
 };
@@ -146,109 +168,124 @@ export const updateRiskAlertStatus = async (
   res: Response
 ) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
     const { status } = req.body;
 
-    if (typeof id !== "string") {
+    if (!id || typeof id !== "string") {
       return res.status(400).json({
-        message: "Invalid alert ID"
+        message: "Invalid alert ID",
       });
     }
 
-    const validStatuses = [
-      "OPEN",
-      "ACKNOWLEDGED",
-      "RESOLVED"
-    ];
-
-    if (!validStatuses.includes(status)) {
+    // Validate status
+    if (
+      typeof status !== "string" ||
+      !VALID_STATUSES.includes(status)
+    ) {
       return res.status(400).json({
-        message: "Invalid alert status"
+        message: "Invalid alert status",
       });
     }
 
+    // Check alert ownership
     const existingAlert = await prisma.riskAlert.findFirst({
       where: {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
-      }
+            ownerId: req.user!.userId,
+          },
+        },
+      },
     });
 
     if (!existingAlert) {
       return res.status(404).json({
-        message: "Risk alert not found"
+        message: "Risk alert not found",
       });
     }
 
+    // Update status and acknowledgment date
+    const acknowledgedAt =
+      status === "ACKNOWLEDGED"
+        ? new Date()
+        : status === "OPEN"
+          ? null
+          : existingAlert.acknowledgedAt;
+
     const riskAlert = await prisma.riskAlert.update({
-      where: { id },
+      where: {
+        id,
+      },
       data: {
-        status,
-        acknowledgedAt:
-          status === "ACKNOWLEDGED"
-            ? new Date()
-            : existingAlert.acknowledgedAt
-      }
+        status: status as "OPEN" | "ACKNOWLEDGED" | "RESOLVED",
+        acknowledgedAt,
+      },
+      include: {
+        cropCycle: {
+          include: {
+            plot: true,
+          },
+        },
+      },
     });
 
     return res.status(200).json({
       message: "Risk alert status updated successfully",
-      riskAlert
+      riskAlert,
     });
-
   } catch (error) {
     console.error("Update risk alert error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error",
     });
   }
 };
+
 // DELETE RISK ALERT
 export const deleteRiskAlert = async (req: Request, res: Response) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
-    if (typeof id !== "string") {
+    if (!id || typeof id !== "string") {
       return res.status(400).json({
-        message: "Invalid alert ID"
+        message: "Invalid alert ID",
       });
     }
 
+    // Check alert ownership
     const existingAlert = await prisma.riskAlert.findFirst({
       where: {
         id,
         cropCycle: {
           plot: {
-            ownerId: req.user!.userId
-          }
-        }
-      }
+            ownerId: req.user!.userId,
+          },
+        },
+      },
     });
 
     if (!existingAlert) {
       return res.status(404).json({
-        message: "Risk alert not found"
+        message: "Risk alert not found",
       });
     }
 
     await prisma.riskAlert.delete({
-      where: { id }
+      where: {
+        id,
+      },
     });
 
     return res.status(200).json({
-      message: "Risk alert deleted successfully"
+      message: "Risk alert deleted successfully",
     });
-
   } catch (error) {
     console.error("Delete risk alert error:", error);
 
     return res.status(500).json({
-      message: "Internal server error"
+      message: "Internal server error",
     });
   }
 };
