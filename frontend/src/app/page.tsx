@@ -22,6 +22,7 @@ import {
   CloudSun,
   Package,
   BarChart3,
+  Users,
 } from "lucide-react";
 
 import {
@@ -51,6 +52,9 @@ export default function Home() {
   // Prevent server/client hydration mismatch
   const [mounted, setMounted] = useState(false);
 
+  // Role-based access to Agronomy Workspace
+  const [canAccessAgronomy, setCanAccessAgronomy] = useState(false);
+
   const [dashboardStats, setDashboardStats] =
     useState<DashboardStats | null>(null);
 
@@ -76,8 +80,24 @@ export default function Home() {
   const [fieldLogsError, setFieldLogsError] = useState("");
 
   // Run only in the browser after hydration
+  // Read the authenticated user's role
   useEffect(() => {
     setMounted(true);
+
+    try {
+      const storedUser = localStorage.getItem("farmPulseUser");
+
+      if (storedUser) {
+        const user = JSON.parse(storedUser);
+
+        setCanAccessAgronomy(
+          user.role === "ADMIN" || user.role === "AGRONOMIST"
+        );
+      }
+    } catch (error) {
+      console.error("Unable to read user information:", error);
+      setCanAccessAgronomy(false);
+    }
   }, []);
 
   // Format dates consistently
@@ -459,6 +479,17 @@ export default function Home() {
             >
               <AlertTriangle size={19} /> Risk Alerts
             </a>
+
+            {/* Agronomy Workspace - ADMIN and AGRONOMIST only */}
+            {canAccessAgronomy && (
+              <a
+                href="/agronomy"
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-green-100 hover:bg-[#2c6043]"
+              >
+                <Users size={19} />
+                Agronomy Workspace
+              </a>
+            )}
           </nav>
 
           <p className="mb-3 mt-9 text-xs font-semibold uppercase tracking-wider text-green-300">

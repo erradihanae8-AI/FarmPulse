@@ -12,6 +12,7 @@ import weatherRoutes from "./routes/weather.routes";
 import riskAnalysisRoutes from "./routes/riskAnalysis.routes";
 import aiRoutes from "./routes/ai.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
+import agronomyRoutes from "./routes/agronomy.routes";
 
 
 
@@ -29,6 +30,7 @@ app.use("/api/weather", weatherRoutes);
 app.use("/api/risk-analysis", riskAnalysisRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/agronomy", agronomyRoutes);
 
 const PORT = process.env.PORT || 5000;
 
