@@ -5,6 +5,21 @@ import { LogType } from "../generated/prisma/client";
 
 const validLogTypes = Object.values(LogType);
 
+// Safely retrieve route ID
+const getRouteId = (req: Request): string | null => {
+  const id = req.params.id;
+
+  if (typeof id === "string") {
+    return id;
+  }
+
+  if (Array.isArray(id) && typeof id[0] === "string") {
+    return id[0];
+  }
+
+  return null;
+};
+
 // CREATE FIELD LOG
 export const createFieldLog = async (req: Request, res: Response) => {
   try {
@@ -56,7 +71,7 @@ export const createFieldLog = async (req: Request, res: Response) => {
       }
     }
 
-    // Validate quantity (null is allowed)
+    // Validate quantity
     if (
       quantity !== undefined &&
       quantity !== null &&
@@ -71,7 +86,7 @@ export const createFieldLog = async (req: Request, res: Response) => {
       });
     }
 
-    // Validate unit (null is allowed)
+    // Validate unit
     if (
       unit !== undefined &&
       unit !== null &&
@@ -133,7 +148,6 @@ export const createFieldLog = async (req: Request, res: Response) => {
   }
 };
 
-
 // GET ALL FIELD LOGS
 export const getFieldLogs = async (req: Request, res: Response) => {
   try {
@@ -169,11 +183,10 @@ export const getFieldLogs = async (req: Request, res: Response) => {
   }
 };
 
-
 // GET FIELD LOG BY ID
 export const getFieldLogById = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = getRouteId(req);
 
     if (!id) {
       return res.status(400).json({
@@ -217,11 +230,10 @@ export const getFieldLogById = async (req: Request, res: Response) => {
   }
 };
 
-
 // UPDATE FIELD LOG
 export const updateFieldLog = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = getRouteId(req);
 
     const {
       type,
@@ -290,7 +302,7 @@ export const updateFieldLog = async (req: Request, res: Response) => {
       }
     }
 
-    // Validate quantity (null is allowed)
+    // Validate quantity
     if (
       quantity !== undefined &&
       quantity !== null &&
@@ -305,7 +317,7 @@ export const updateFieldLog = async (req: Request, res: Response) => {
       });
     }
 
-    // Validate unit (null is allowed)
+    // Validate unit
     if (
       unit !== undefined &&
       unit !== null &&
@@ -376,11 +388,10 @@ export const updateFieldLog = async (req: Request, res: Response) => {
   }
 };
 
-
 // DELETE FIELD LOG
 export const deleteFieldLog = async (req: Request, res: Response) => {
   try {
-    const { id } = req.params;
+    const id = getRouteId(req);
 
     if (!id) {
       return res.status(400).json({

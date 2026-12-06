@@ -190,6 +190,7 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisListRelationFilter
   plots?: Prisma.PlotListRelationFilter
 }
 
@@ -200,6 +201,7 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  symptomAnalyses?: Prisma.SymptomAnalysisOrderByRelationAggregateInput
   plots?: Prisma.PlotOrderByRelationAggregateInput
 }
 
@@ -213,6 +215,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringFilter<"User"> | string
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisListRelationFilter
   plots?: Prisma.PlotListRelationFilter
 }, "id" | "email">
 
@@ -247,6 +250,7 @@ export type UserCreateInput = {
   passwordHash: string
   role?: $Enums.Role
   createdAt?: Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutUserInput
   plots?: Prisma.PlotCreateNestedManyWithoutOwnerInput
 }
 
@@ -257,6 +261,7 @@ export type UserUncheckedCreateInput = {
   passwordHash: string
   role?: $Enums.Role
   createdAt?: Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutUserInput
   plots?: Prisma.PlotUncheckedCreateNestedManyWithoutOwnerInput
 }
 
@@ -267,6 +272,7 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutUserNestedInput
   plots?: Prisma.PlotUpdateManyWithoutOwnerNestedInput
 }
 
@@ -277,6 +283,7 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutUserNestedInput
   plots?: Prisma.PlotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
@@ -365,6 +372,20 @@ export type UserUpdateOneRequiredWithoutPlotsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPlotsInput, Prisma.UserUpdateWithoutPlotsInput>, Prisma.UserUncheckedUpdateWithoutPlotsInput>
 }
 
+export type UserCreateNestedOneWithoutSymptomAnalysesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSymptomAnalysesInput, Prisma.UserUncheckedCreateWithoutSymptomAnalysesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSymptomAnalysesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSymptomAnalysesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSymptomAnalysesInput, Prisma.UserUncheckedCreateWithoutSymptomAnalysesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSymptomAnalysesInput
+  upsert?: Prisma.UserUpsertWithoutSymptomAnalysesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSymptomAnalysesInput, Prisma.UserUpdateWithoutSymptomAnalysesInput>, Prisma.UserUncheckedUpdateWithoutSymptomAnalysesInput>
+}
+
 export type UserCreateWithoutPlotsInput = {
   id?: string
   name: string
@@ -372,6 +393,7 @@ export type UserCreateWithoutPlotsInput = {
   passwordHash: string
   role?: $Enums.Role
   createdAt?: Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutPlotsInput = {
@@ -381,6 +403,7 @@ export type UserUncheckedCreateWithoutPlotsInput = {
   passwordHash: string
   role?: $Enums.Role
   createdAt?: Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutPlotsInput = {
@@ -406,6 +429,7 @@ export type UserUpdateWithoutPlotsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPlotsInput = {
@@ -415,6 +439,63 @@ export type UserUncheckedUpdateWithoutPlotsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutSymptomAnalysesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  plots?: Prisma.PlotCreateNestedManyWithoutOwnerInput
+}
+
+export type UserUncheckedCreateWithoutSymptomAnalysesInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role?: $Enums.Role
+  createdAt?: Date | string
+  plots?: Prisma.PlotUncheckedCreateNestedManyWithoutOwnerInput
+}
+
+export type UserCreateOrConnectWithoutSymptomAnalysesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSymptomAnalysesInput, Prisma.UserUncheckedCreateWithoutSymptomAnalysesInput>
+}
+
+export type UserUpsertWithoutSymptomAnalysesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSymptomAnalysesInput, Prisma.UserUncheckedUpdateWithoutSymptomAnalysesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSymptomAnalysesInput, Prisma.UserUncheckedCreateWithoutSymptomAnalysesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSymptomAnalysesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSymptomAnalysesInput, Prisma.UserUncheckedUpdateWithoutSymptomAnalysesInput>
+}
+
+export type UserUpdateWithoutSymptomAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plots?: Prisma.PlotUpdateManyWithoutOwnerNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSymptomAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  plots?: Prisma.PlotUncheckedUpdateManyWithoutOwnerNestedInput
 }
 
 
@@ -423,10 +504,12 @@ export type UserUncheckedUpdateWithoutPlotsInput = {
  */
 
 export type UserCountOutputType = {
+  symptomAnalyses: number
   plots: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  symptomAnalyses?: boolean | UserCountOutputTypeCountSymptomAnalysesArgs
   plots?: boolean | UserCountOutputTypeCountPlotsArgs
 }
 
@@ -438,6 +521,13 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
    * Select specific fields to fetch from the UserCountOutputType
    */
   select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountSymptomAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SymptomAnalysisWhereInput
 }
 
 /**
@@ -455,6 +545,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   role?: boolean
   createdAt?: boolean
+  symptomAnalyses?: boolean | Prisma.User$symptomAnalysesArgs<ExtArgs>
   plots?: boolean | Prisma.User$plotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -488,6 +579,7 @@ export type UserSelectScalar = {
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "role" | "createdAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  symptomAnalyses?: boolean | Prisma.User$symptomAnalysesArgs<ExtArgs>
   plots?: boolean | Prisma.User$plotsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -497,6 +589,7 @@ export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
   objects: {
+    symptomAnalyses: Prisma.$SymptomAnalysisPayload<ExtArgs>[]
     plots: Prisma.$PlotPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -900,6 +993,7 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  symptomAnalyses<T extends Prisma.User$symptomAnalysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$symptomAnalysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SymptomAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   plots<T extends Prisma.User$plotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$plotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1326,6 +1420,30 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Users to delete.
    */
   limit?: number
+}
+
+/**
+ * User.symptomAnalyses
+ */
+export type User$symptomAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SymptomAnalysis
+   */
+  select?: Prisma.SymptomAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SymptomAnalysis
+   */
+  omit?: Prisma.SymptomAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SymptomAnalysisInclude<ExtArgs> | null
+  where?: Prisma.SymptomAnalysisWhereInput
+  orderBy?: Prisma.SymptomAnalysisOrderByWithRelationInput | Prisma.SymptomAnalysisOrderByWithRelationInput[]
+  cursor?: Prisma.SymptomAnalysisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SymptomAnalysisScalarFieldEnum | Prisma.SymptomAnalysisScalarFieldEnum[]
 }
 
 /**

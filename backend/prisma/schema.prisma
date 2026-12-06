@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -19,12 +18,15 @@ enum CycleStatus {
   COMPLETED
   CANCELLED
 }
+
 enum LogType {
   PLANTING
   IRRIGATION
   INPUT
   HARVEST
+  SYMPTOM
 }
+
 enum RiskLevel {
   INFO
   WATCH
@@ -38,14 +40,15 @@ enum AlertStatus {
 }
 
 model User {
-  id           String   @id @default(uuid())
-  name         String
-  email        String   @unique
-  passwordHash String
-  role         Role     @default(GROWER)
-  createdAt    DateTime @default(now())
+  id              String            @id @default(uuid())
+  name            String
+  email           String            @unique
+  passwordHash    String
+  role            Role              @default(GROWER)
+  createdAt       DateTime          @default(now())
+  symptomAnalyses SymptomAnalysis[]
 
-  plots        Plot[]
+  plots Plot[]
 }
 
 model Plot {
@@ -55,8 +58,8 @@ model Plot {
   area      Float
   createdAt DateTime @default(now())
 
-  ownerId   String
-  owner     User     @relation(fields: [ownerId], references: [id])
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id])
 
   cropCycles CropCycle[]
 
@@ -71,38 +74,62 @@ model CropCycle {
   endDate   DateTime?
   status    CycleStatus @default(ACTIVE)
 
-  plotId    String
-  plot      Plot        @relation(fields: [plotId], references: [id])
-  
+  plotId String
+  plot   Plot   @relation(fields: [plotId], references: [id])
+
   fieldLogs FieldLog[]
 
-  riskAlerts RiskAlert[]
+  riskAlerts      RiskAlert[]
+  symptomAnalyses SymptomAnalysis[]
 }
 
 model FieldLog {
-  id          String   @id @default(uuid())
-  type        LogType
-  date        DateTime @default(now())
-  description String
-  quantity    Float?
-  unit        String?
-  createdAt   DateTime @default(now())
+  id              String           @id @default(uuid())
+  type            LogType
+  date            DateTime         @default(now())
+  description     String
+  quantity        Float?
+  unit            String?
+  createdAt       DateTime         @default(now())
+  symptomAnalysis SymptomAnalysis?
 
   cropCycleId String
   cropCycle   CropCycle @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
 }
 
 model RiskAlert {
-  id              String      @id @default(uuid())
-  title           String
-  message         String
-  level           RiskLevel
-  status          AlertStatus @default(OPEN)
-  createdAt       DateTime    @default(now())
-  acknowledgedAt  DateTime?
+  id             String      @id @default(uuid())
+  title          String
+  message        String
+  level          RiskLevel
+  status         AlertStatus @default(OPEN)
+  createdAt      DateTime    @default(now())
+  acknowledgedAt DateTime?
 
-  details         Json?
+  details Json?
 
-  cropCycleId     String
-  cropCycle       CropCycle   @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+  cropCycleId String
+  cropCycle   CropCycle @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+}
+
+model SymptomAnalysis {
+  id          String   @id @default(uuid())
+  cropName    String
+  symptoms    String
+  growthStage String?
+  result      Json
+  createdAt   DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id])
+
+  cropCycleId String
+  cropCycle   CropCycle @relation(fields: [cropCycleId], references: [id], onDelete: Cascade)
+
+  fieldLogId String   @unique
+  fieldLog   FieldLog @relation(fields: [fieldLogId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([cropCycleId])
+  @@index([createdAt])
 }

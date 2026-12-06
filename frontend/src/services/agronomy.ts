@@ -26,6 +26,29 @@ export interface AgronomyRiskAlert {
   createdAt: string;
 }
 
+export interface SymptomPossibleCause {
+  name: string;
+  likelihood: string;
+  explanation: string;
+  distinguishing_signs: string[];
+}
+
+export interface SymptomAnalysisResult {
+  possible_causes?: SymptomPossibleCause[];
+  verification_steps?: string[];
+  recommended_actions?: string[];
+  disclaimer?: string;
+}
+
+export interface AgronomySymptomAnalysis {
+  id: string;
+  cropName: string;
+  symptoms: string;
+  growthStage: string | null;
+  result: SymptomAnalysisResult;
+  createdAt: string;
+}
+
 export interface AgronomyCropCycle {
   id: string;
   cropName: string;
@@ -34,6 +57,7 @@ export interface AgronomyCropCycle {
   status: "ACTIVE" | "COMPLETED" | "CANCELLED";
   riskAlerts: AgronomyRiskAlert[];
   fieldLogs: AgronomyFieldLog[];
+  symptomAnalyses: AgronomySymptomAnalysis[];
 }
 
 export interface AgronomyPlot {

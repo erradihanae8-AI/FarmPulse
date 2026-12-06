@@ -193,6 +193,7 @@ export type CropCycleWhereInput = {
   plot?: Prisma.XOR<Prisma.PlotScalarRelationFilter, Prisma.PlotWhereInput>
   fieldLogs?: Prisma.FieldLogListRelationFilter
   riskAlerts?: Prisma.RiskAlertListRelationFilter
+  symptomAnalyses?: Prisma.SymptomAnalysisListRelationFilter
 }
 
 export type CropCycleOrderByWithRelationInput = {
@@ -205,6 +206,7 @@ export type CropCycleOrderByWithRelationInput = {
   plot?: Prisma.PlotOrderByWithRelationInput
   fieldLogs?: Prisma.FieldLogOrderByRelationAggregateInput
   riskAlerts?: Prisma.RiskAlertOrderByRelationAggregateInput
+  symptomAnalyses?: Prisma.SymptomAnalysisOrderByRelationAggregateInput
 }
 
 export type CropCycleWhereUniqueInput = Prisma.AtLeast<{
@@ -220,6 +222,7 @@ export type CropCycleWhereUniqueInput = Prisma.AtLeast<{
   plot?: Prisma.XOR<Prisma.PlotScalarRelationFilter, Prisma.PlotWhereInput>
   fieldLogs?: Prisma.FieldLogListRelationFilter
   riskAlerts?: Prisma.RiskAlertListRelationFilter
+  symptomAnalyses?: Prisma.SymptomAnalysisListRelationFilter
 }, "id">
 
 export type CropCycleOrderByWithAggregationInput = {
@@ -255,6 +258,7 @@ export type CropCycleCreateInput = {
   plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
   fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
   riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateInput = {
@@ -266,6 +270,7 @@ export type CropCycleUncheckedCreateInput = {
   plotId: string
   fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
   riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUpdateInput = {
@@ -277,6 +282,7 @@ export type CropCycleUpdateInput = {
   plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
   fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
   riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateInput = {
@@ -288,6 +294,7 @@ export type CropCycleUncheckedUpdateInput = {
   plotId?: Prisma.StringFieldUpdateOperationsInput | string
   fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
   riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleCreateManyInput = {
@@ -436,6 +443,20 @@ export type CropCycleUpdateOneRequiredWithoutRiskAlertsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CropCycleUpdateToOneWithWhereWithoutRiskAlertsInput, Prisma.CropCycleUpdateWithoutRiskAlertsInput>, Prisma.CropCycleUncheckedUpdateWithoutRiskAlertsInput>
 }
 
+export type CropCycleCreateNestedOneWithoutSymptomAnalysesInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedCreateWithoutSymptomAnalysesInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutSymptomAnalysesInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+}
+
+export type CropCycleUpdateOneRequiredWithoutSymptomAnalysesNestedInput = {
+  create?: Prisma.XOR<Prisma.CropCycleCreateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedCreateWithoutSymptomAnalysesInput>
+  connectOrCreate?: Prisma.CropCycleCreateOrConnectWithoutSymptomAnalysesInput
+  upsert?: Prisma.CropCycleUpsertWithoutSymptomAnalysesInput
+  connect?: Prisma.CropCycleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CropCycleUpdateToOneWithWhereWithoutSymptomAnalysesInput, Prisma.CropCycleUpdateWithoutSymptomAnalysesInput>, Prisma.CropCycleUncheckedUpdateWithoutSymptomAnalysesInput>
+}
+
 export type CropCycleCreateWithoutPlotInput = {
   id?: string
   cropName: string
@@ -444,6 +465,7 @@ export type CropCycleCreateWithoutPlotInput = {
   status?: $Enums.CycleStatus
   fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
   riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateWithoutPlotInput = {
@@ -454,6 +476,7 @@ export type CropCycleUncheckedCreateWithoutPlotInput = {
   status?: $Enums.CycleStatus
   fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
   riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleCreateOrConnectWithoutPlotInput = {
@@ -502,6 +525,7 @@ export type CropCycleCreateWithoutFieldLogsInput = {
   status?: $Enums.CycleStatus
   plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
   riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateWithoutFieldLogsInput = {
@@ -512,6 +536,7 @@ export type CropCycleUncheckedCreateWithoutFieldLogsInput = {
   status?: $Enums.CycleStatus
   plotId: string
   riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleCreateOrConnectWithoutFieldLogsInput = {
@@ -538,6 +563,7 @@ export type CropCycleUpdateWithoutFieldLogsInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
   riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateWithoutFieldLogsInput = {
@@ -548,6 +574,7 @@ export type CropCycleUncheckedUpdateWithoutFieldLogsInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plotId?: Prisma.StringFieldUpdateOperationsInput | string
   riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleCreateWithoutRiskAlertsInput = {
@@ -558,6 +585,7 @@ export type CropCycleCreateWithoutRiskAlertsInput = {
   status?: $Enums.CycleStatus
   plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
   fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleUncheckedCreateWithoutRiskAlertsInput = {
@@ -568,6 +596,7 @@ export type CropCycleUncheckedCreateWithoutRiskAlertsInput = {
   status?: $Enums.CycleStatus
   plotId: string
   fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedCreateNestedManyWithoutCropCycleInput
 }
 
 export type CropCycleCreateOrConnectWithoutRiskAlertsInput = {
@@ -594,6 +623,7 @@ export type CropCycleUpdateWithoutRiskAlertsInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
   fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateWithoutRiskAlertsInput = {
@@ -604,6 +634,67 @@ export type CropCycleUncheckedUpdateWithoutRiskAlertsInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   plotId?: Prisma.StringFieldUpdateOperationsInput | string
   fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutCropCycleNestedInput
+}
+
+export type CropCycleCreateWithoutSymptomAnalysesInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plot: Prisma.PlotCreateNestedOneWithoutCropCyclesInput
+  fieldLogs?: Prisma.FieldLogCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleUncheckedCreateWithoutSymptomAnalysesInput = {
+  id?: string
+  cropName: string
+  startDate: Date | string
+  endDate?: Date | string | null
+  status?: $Enums.CycleStatus
+  plotId: string
+  fieldLogs?: Prisma.FieldLogUncheckedCreateNestedManyWithoutCropCycleInput
+  riskAlerts?: Prisma.RiskAlertUncheckedCreateNestedManyWithoutCropCycleInput
+}
+
+export type CropCycleCreateOrConnectWithoutSymptomAnalysesInput = {
+  where: Prisma.CropCycleWhereUniqueInput
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedCreateWithoutSymptomAnalysesInput>
+}
+
+export type CropCycleUpsertWithoutSymptomAnalysesInput = {
+  update: Prisma.XOR<Prisma.CropCycleUpdateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedUpdateWithoutSymptomAnalysesInput>
+  create: Prisma.XOR<Prisma.CropCycleCreateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedCreateWithoutSymptomAnalysesInput>
+  where?: Prisma.CropCycleWhereInput
+}
+
+export type CropCycleUpdateToOneWithWhereWithoutSymptomAnalysesInput = {
+  where?: Prisma.CropCycleWhereInput
+  data: Prisma.XOR<Prisma.CropCycleUpdateWithoutSymptomAnalysesInput, Prisma.CropCycleUncheckedUpdateWithoutSymptomAnalysesInput>
+}
+
+export type CropCycleUpdateWithoutSymptomAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plot?: Prisma.PlotUpdateOneRequiredWithoutCropCyclesNestedInput
+  fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
+}
+
+export type CropCycleUncheckedUpdateWithoutSymptomAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  cropName?: Prisma.StringFieldUpdateOperationsInput | string
+  startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  endDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
+  plotId?: Prisma.StringFieldUpdateOperationsInput | string
+  fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
+  riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleCreateManyPlotInput = {
@@ -622,6 +713,7 @@ export type CropCycleUpdateWithoutPlotInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   fieldLogs?: Prisma.FieldLogUpdateManyWithoutCropCycleNestedInput
   riskAlerts?: Prisma.RiskAlertUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateWithoutPlotInput = {
@@ -632,6 +724,7 @@ export type CropCycleUncheckedUpdateWithoutPlotInput = {
   status?: Prisma.EnumCycleStatusFieldUpdateOperationsInput | $Enums.CycleStatus
   fieldLogs?: Prisma.FieldLogUncheckedUpdateManyWithoutCropCycleNestedInput
   riskAlerts?: Prisma.RiskAlertUncheckedUpdateManyWithoutCropCycleNestedInput
+  symptomAnalyses?: Prisma.SymptomAnalysisUncheckedUpdateManyWithoutCropCycleNestedInput
 }
 
 export type CropCycleUncheckedUpdateManyWithoutPlotInput = {
@@ -650,11 +743,13 @@ export type CropCycleUncheckedUpdateManyWithoutPlotInput = {
 export type CropCycleCountOutputType = {
   fieldLogs: number
   riskAlerts: number
+  symptomAnalyses: number
 }
 
 export type CropCycleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   fieldLogs?: boolean | CropCycleCountOutputTypeCountFieldLogsArgs
   riskAlerts?: boolean | CropCycleCountOutputTypeCountRiskAlertsArgs
+  symptomAnalyses?: boolean | CropCycleCountOutputTypeCountSymptomAnalysesArgs
 }
 
 /**
@@ -681,6 +776,13 @@ export type CropCycleCountOutputTypeCountRiskAlertsArgs<ExtArgs extends runtime.
   where?: Prisma.RiskAlertWhereInput
 }
 
+/**
+ * CropCycleCountOutputType without action
+ */
+export type CropCycleCountOutputTypeCountSymptomAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SymptomAnalysisWhereInput
+}
+
 
 export type CropCycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -692,6 +794,7 @@ export type CropCycleSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   plot?: boolean | Prisma.PlotDefaultArgs<ExtArgs>
   fieldLogs?: boolean | Prisma.CropCycle$fieldLogsArgs<ExtArgs>
   riskAlerts?: boolean | Prisma.CropCycle$riskAlertsArgs<ExtArgs>
+  symptomAnalyses?: boolean | Prisma.CropCycle$symptomAnalysesArgs<ExtArgs>
   _count?: boolean | Prisma.CropCycleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["cropCycle"]>
 
@@ -729,6 +832,7 @@ export type CropCycleInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   plot?: boolean | Prisma.PlotDefaultArgs<ExtArgs>
   fieldLogs?: boolean | Prisma.CropCycle$fieldLogsArgs<ExtArgs>
   riskAlerts?: boolean | Prisma.CropCycle$riskAlertsArgs<ExtArgs>
+  symptomAnalyses?: boolean | Prisma.CropCycle$symptomAnalysesArgs<ExtArgs>
   _count?: boolean | Prisma.CropCycleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CropCycleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -744,6 +848,7 @@ export type $CropCyclePayload<ExtArgs extends runtime.Types.Extensions.InternalA
     plot: Prisma.$PlotPayload<ExtArgs>
     fieldLogs: Prisma.$FieldLogPayload<ExtArgs>[]
     riskAlerts: Prisma.$RiskAlertPayload<ExtArgs>[]
+    symptomAnalyses: Prisma.$SymptomAnalysisPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1149,6 +1254,7 @@ export interface Prisma__CropCycleClient<T, Null = never, ExtArgs extends runtim
   plot<T extends Prisma.PlotDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlotDefaultArgs<ExtArgs>>): Prisma.Prisma__PlotClient<runtime.Types.Result.GetResult<Prisma.$PlotPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   fieldLogs<T extends Prisma.CropCycle$fieldLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycle$fieldLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FieldLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   riskAlerts<T extends Prisma.CropCycle$riskAlertsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycle$riskAlertsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RiskAlertPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  symptomAnalyses<T extends Prisma.CropCycle$symptomAnalysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycle$symptomAnalysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SymptomAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1630,6 +1736,30 @@ export type CropCycle$riskAlertsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.RiskAlertScalarFieldEnum | Prisma.RiskAlertScalarFieldEnum[]
+}
+
+/**
+ * CropCycle.symptomAnalyses
+ */
+export type CropCycle$symptomAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SymptomAnalysis
+   */
+  select?: Prisma.SymptomAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SymptomAnalysis
+   */
+  omit?: Prisma.SymptomAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SymptomAnalysisInclude<ExtArgs> | null
+  where?: Prisma.SymptomAnalysisWhereInput
+  orderBy?: Prisma.SymptomAnalysisOrderByWithRelationInput | Prisma.SymptomAnalysisOrderByWithRelationInput[]
+  cursor?: Prisma.SymptomAnalysisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SymptomAnalysisScalarFieldEnum | Prisma.SymptomAnalysisScalarFieldEnum[]
 }
 
 /**

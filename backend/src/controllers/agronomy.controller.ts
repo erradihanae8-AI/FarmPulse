@@ -16,7 +16,8 @@ export const getAgronomyOverview = async (
     // Check user role
     if (
       !req.user ||
-      ![Role.ADMIN, Role.AGRONOMIST].includes(req.user.role)
+      (req.user.role !== Role.ADMIN &&
+        req.user.role !== Role.AGRONOMIST)
     ) {
       return res.status(403).json({
         message: "Access denied. Agronomist or Admin role required.",
@@ -30,20 +31,25 @@ export const getAgronomyOverview = async (
       openRiskAlerts,
       farmers,
     ] = await Promise.all([
+      // Total growers
       prisma.user.count({
         where: { role: Role.GROWER },
       }),
 
+      // Total plots
       prisma.plot.count(),
 
+      // Active crop cycles
       prisma.cropCycle.count({
         where: { status: CycleStatus.ACTIVE },
       }),
 
+      // Open risk alerts
       prisma.riskAlert.count({
         where: { status: AlertStatus.OPEN },
       }),
 
+      // Growers with their agricultural data
       prisma.user.findMany({
         where: { role: Role.GROWER },
         select: {
@@ -51,6 +57,7 @@ export const getAgronomyOverview = async (
           name: true,
           email: true,
           createdAt: true,
+
           plots: {
             orderBy: { createdAt: "desc" },
             include: {
@@ -60,9 +67,15 @@ export const getAgronomyOverview = async (
                   riskAlerts: {
                     orderBy: { createdAt: "desc" },
                   },
+
                   fieldLogs: {
                     orderBy: { date: "desc" },
                     take: 5,
+                  },
+
+                  // Saved symptom analyses
+                  symptomAnalyses: {
+                    orderBy: { createdAt: "desc" },
                   },
                 },
               },
@@ -75,12 +88,14 @@ export const getAgronomyOverview = async (
 
     return res.status(200).json({
       message: "Agronomy overview retrieved successfully",
+
       stats: {
         totalFarmers,
         totalPlots,
         activeCropCycles,
         openRiskAlerts,
       },
+
       farmers,
     });
   } catch (error) {

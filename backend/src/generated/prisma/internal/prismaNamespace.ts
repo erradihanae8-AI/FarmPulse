@@ -401,7 +401,8 @@ export const ModelName = {
   Plot: 'Plot',
   CropCycle: 'CropCycle',
   FieldLog: 'FieldLog',
-  RiskAlert: 'RiskAlert'
+  RiskAlert: 'RiskAlert',
+  SymptomAnalysis: 'SymptomAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -417,7 +418,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "plot" | "cropCycle" | "fieldLog" | "riskAlert"
+    modelProps: "user" | "plot" | "cropCycle" | "fieldLog" | "riskAlert" | "symptomAnalysis"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -791,6 +792,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    SymptomAnalysis: {
+      payload: Prisma.$SymptomAnalysisPayload<ExtArgs>
+      fields: Prisma.SymptomAnalysisFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SymptomAnalysisFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SymptomAnalysisFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        findFirst: {
+          args: Prisma.SymptomAnalysisFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SymptomAnalysisFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        findMany: {
+          args: Prisma.SymptomAnalysisFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>[]
+        }
+        create: {
+          args: Prisma.SymptomAnalysisCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        createMany: {
+          args: Prisma.SymptomAnalysisCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SymptomAnalysisCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>[]
+        }
+        delete: {
+          args: Prisma.SymptomAnalysisDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        update: {
+          args: Prisma.SymptomAnalysisUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        deleteMany: {
+          args: Prisma.SymptomAnalysisDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SymptomAnalysisUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SymptomAnalysisUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>[]
+        }
+        upsert: {
+          args: Prisma.SymptomAnalysisUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SymptomAnalysisPayload>
+        }
+        aggregate: {
+          args: Prisma.SymptomAnalysisAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSymptomAnalysis>
+        }
+        groupBy: {
+          args: Prisma.SymptomAnalysisGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SymptomAnalysisGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SymptomAnalysisCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SymptomAnalysisCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -897,6 +972,21 @@ export const RiskAlertScalarFieldEnum = {
 export type RiskAlertScalarFieldEnum = (typeof RiskAlertScalarFieldEnum)[keyof typeof RiskAlertScalarFieldEnum]
 
 
+export const SymptomAnalysisScalarFieldEnum = {
+  id: 'id',
+  cropName: 'cropName',
+  symptoms: 'symptoms',
+  growthStage: 'growthStage',
+  result: 'result',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  cropCycleId: 'cropCycleId',
+  fieldLogId: 'fieldLogId'
+} as const
+
+export type SymptomAnalysisScalarFieldEnum = (typeof SymptomAnalysisScalarFieldEnum)[keyof typeof SymptomAnalysisScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -911,6 +1001,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {
@@ -1239,6 +1336,7 @@ export type GlobalOmitConfig = {
   cropCycle?: Prisma.CropCycleOmit
   fieldLog?: Prisma.FieldLogOmit
   riskAlert?: Prisma.RiskAlertOmit
+  symptomAnalysis?: Prisma.SymptomAnalysisOmit
 }
 
 /* Types for Logging */

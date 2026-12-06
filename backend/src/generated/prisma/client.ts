@@ -64,3 +64,8 @@ export type FieldLog = Prisma.FieldLogModel
  * 
  */
 export type RiskAlert = Prisma.RiskAlertModel
+/**
+ * Model SymptomAnalysis
+ * 
+ */
+export type SymptomAnalysis = Prisma.SymptomAnalysisModel

@@ -240,6 +240,7 @@ export type FieldLogWhereInput = {
   unit?: Prisma.StringNullableFilter<"FieldLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FieldLog"> | Date | string
   cropCycleId?: Prisma.StringFilter<"FieldLog"> | string
+  symptomAnalysis?: Prisma.XOR<Prisma.SymptomAnalysisNullableScalarRelationFilter, Prisma.SymptomAnalysisWhereInput> | null
   cropCycle?: Prisma.XOR<Prisma.CropCycleScalarRelationFilter, Prisma.CropCycleWhereInput>
 }
 
@@ -252,6 +253,7 @@ export type FieldLogOrderByWithRelationInput = {
   unit?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   cropCycleId?: Prisma.SortOrder
+  symptomAnalysis?: Prisma.SymptomAnalysisOrderByWithRelationInput
   cropCycle?: Prisma.CropCycleOrderByWithRelationInput
 }
 
@@ -267,6 +269,7 @@ export type FieldLogWhereUniqueInput = Prisma.AtLeast<{
   unit?: Prisma.StringNullableFilter<"FieldLog"> | string | null
   createdAt?: Prisma.DateTimeFilter<"FieldLog"> | Date | string
   cropCycleId?: Prisma.StringFilter<"FieldLog"> | string
+  symptomAnalysis?: Prisma.XOR<Prisma.SymptomAnalysisNullableScalarRelationFilter, Prisma.SymptomAnalysisWhereInput> | null
   cropCycle?: Prisma.XOR<Prisma.CropCycleScalarRelationFilter, Prisma.CropCycleWhereInput>
 }, "id">
 
@@ -308,6 +311,7 @@ export type FieldLogCreateInput = {
   quantity?: number | null
   unit?: string | null
   createdAt?: Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisCreateNestedOneWithoutFieldLogInput
   cropCycle: Prisma.CropCycleCreateNestedOneWithoutFieldLogsInput
 }
 
@@ -320,6 +324,7 @@ export type FieldLogUncheckedCreateInput = {
   unit?: string | null
   createdAt?: Date | string
   cropCycleId: string
+  symptomAnalysis?: Prisma.SymptomAnalysisUncheckedCreateNestedOneWithoutFieldLogInput
 }
 
 export type FieldLogUpdateInput = {
@@ -330,6 +335,7 @@ export type FieldLogUpdateInput = {
   quantity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisUpdateOneWithoutFieldLogNestedInput
   cropCycle?: Prisma.CropCycleUpdateOneRequiredWithoutFieldLogsNestedInput
 }
 
@@ -342,6 +348,7 @@ export type FieldLogUncheckedUpdateInput = {
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   cropCycleId?: Prisma.StringFieldUpdateOperationsInput | string
+  symptomAnalysis?: Prisma.SymptomAnalysisUncheckedUpdateOneWithoutFieldLogNestedInput
 }
 
 export type FieldLogCreateManyInput = {
@@ -427,6 +434,11 @@ export type FieldLogSumOrderByAggregateInput = {
   quantity?: Prisma.SortOrder
 }
 
+export type FieldLogScalarRelationFilter = {
+  is?: Prisma.FieldLogWhereInput
+  isNot?: Prisma.FieldLogWhereInput
+}
+
 export type FieldLogCreateNestedManyWithoutCropCycleInput = {
   create?: Prisma.XOR<Prisma.FieldLogCreateWithoutCropCycleInput, Prisma.FieldLogUncheckedCreateWithoutCropCycleInput> | Prisma.FieldLogCreateWithoutCropCycleInput[] | Prisma.FieldLogUncheckedCreateWithoutCropCycleInput[]
   connectOrCreate?: Prisma.FieldLogCreateOrConnectWithoutCropCycleInput | Prisma.FieldLogCreateOrConnectWithoutCropCycleInput[]
@@ -477,6 +489,20 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
+export type FieldLogCreateNestedOneWithoutSymptomAnalysisInput = {
+  create?: Prisma.XOR<Prisma.FieldLogCreateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedCreateWithoutSymptomAnalysisInput>
+  connectOrCreate?: Prisma.FieldLogCreateOrConnectWithoutSymptomAnalysisInput
+  connect?: Prisma.FieldLogWhereUniqueInput
+}
+
+export type FieldLogUpdateOneRequiredWithoutSymptomAnalysisNestedInput = {
+  create?: Prisma.XOR<Prisma.FieldLogCreateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedCreateWithoutSymptomAnalysisInput>
+  connectOrCreate?: Prisma.FieldLogCreateOrConnectWithoutSymptomAnalysisInput
+  upsert?: Prisma.FieldLogUpsertWithoutSymptomAnalysisInput
+  connect?: Prisma.FieldLogWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.FieldLogUpdateToOneWithWhereWithoutSymptomAnalysisInput, Prisma.FieldLogUpdateWithoutSymptomAnalysisInput>, Prisma.FieldLogUncheckedUpdateWithoutSymptomAnalysisInput>
+}
+
 export type FieldLogCreateWithoutCropCycleInput = {
   id?: string
   type: $Enums.LogType
@@ -485,6 +511,7 @@ export type FieldLogCreateWithoutCropCycleInput = {
   quantity?: number | null
   unit?: string | null
   createdAt?: Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisCreateNestedOneWithoutFieldLogInput
 }
 
 export type FieldLogUncheckedCreateWithoutCropCycleInput = {
@@ -495,6 +522,7 @@ export type FieldLogUncheckedCreateWithoutCropCycleInput = {
   quantity?: number | null
   unit?: string | null
   createdAt?: Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisUncheckedCreateNestedOneWithoutFieldLogInput
 }
 
 export type FieldLogCreateOrConnectWithoutCropCycleInput = {
@@ -537,6 +565,66 @@ export type FieldLogScalarWhereInput = {
   cropCycleId?: Prisma.StringFilter<"FieldLog"> | string
 }
 
+export type FieldLogCreateWithoutSymptomAnalysisInput = {
+  id?: string
+  type: $Enums.LogType
+  date?: Date | string
+  description: string
+  quantity?: number | null
+  unit?: string | null
+  createdAt?: Date | string
+  cropCycle: Prisma.CropCycleCreateNestedOneWithoutFieldLogsInput
+}
+
+export type FieldLogUncheckedCreateWithoutSymptomAnalysisInput = {
+  id?: string
+  type: $Enums.LogType
+  date?: Date | string
+  description: string
+  quantity?: number | null
+  unit?: string | null
+  createdAt?: Date | string
+  cropCycleId: string
+}
+
+export type FieldLogCreateOrConnectWithoutSymptomAnalysisInput = {
+  where: Prisma.FieldLogWhereUniqueInput
+  create: Prisma.XOR<Prisma.FieldLogCreateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedCreateWithoutSymptomAnalysisInput>
+}
+
+export type FieldLogUpsertWithoutSymptomAnalysisInput = {
+  update: Prisma.XOR<Prisma.FieldLogUpdateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedUpdateWithoutSymptomAnalysisInput>
+  create: Prisma.XOR<Prisma.FieldLogCreateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedCreateWithoutSymptomAnalysisInput>
+  where?: Prisma.FieldLogWhereInput
+}
+
+export type FieldLogUpdateToOneWithWhereWithoutSymptomAnalysisInput = {
+  where?: Prisma.FieldLogWhereInput
+  data: Prisma.XOR<Prisma.FieldLogUpdateWithoutSymptomAnalysisInput, Prisma.FieldLogUncheckedUpdateWithoutSymptomAnalysisInput>
+}
+
+export type FieldLogUpdateWithoutSymptomAnalysisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLogTypeFieldUpdateOperationsInput | $Enums.LogType
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cropCycle?: Prisma.CropCycleUpdateOneRequiredWithoutFieldLogsNestedInput
+}
+
+export type FieldLogUncheckedUpdateWithoutSymptomAnalysisInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumLogTypeFieldUpdateOperationsInput | $Enums.LogType
+  date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  quantity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  cropCycleId?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
 export type FieldLogCreateManyCropCycleInput = {
   id?: string
   type: $Enums.LogType
@@ -555,6 +643,7 @@ export type FieldLogUpdateWithoutCropCycleInput = {
   quantity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisUpdateOneWithoutFieldLogNestedInput
 }
 
 export type FieldLogUncheckedUpdateWithoutCropCycleInput = {
@@ -565,6 +654,7 @@ export type FieldLogUncheckedUpdateWithoutCropCycleInput = {
   quantity?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
   unit?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  symptomAnalysis?: Prisma.SymptomAnalysisUncheckedUpdateOneWithoutFieldLogNestedInput
 }
 
 export type FieldLogUncheckedUpdateManyWithoutCropCycleInput = {
@@ -588,6 +678,7 @@ export type FieldLogSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   unit?: boolean
   createdAt?: boolean
   cropCycleId?: boolean
+  symptomAnalysis?: boolean | Prisma.FieldLog$symptomAnalysisArgs<ExtArgs>
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["fieldLog"]>
 
@@ -628,6 +719,7 @@ export type FieldLogSelectScalar = {
 
 export type FieldLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "date" | "description" | "quantity" | "unit" | "createdAt" | "cropCycleId", ExtArgs["result"]["fieldLog"]>
 export type FieldLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  symptomAnalysis?: boolean | Prisma.FieldLog$symptomAnalysisArgs<ExtArgs>
   cropCycle?: boolean | Prisma.CropCycleDefaultArgs<ExtArgs>
 }
 export type FieldLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -640,6 +732,7 @@ export type FieldLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $FieldLogPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FieldLog"
   objects: {
+    symptomAnalysis: Prisma.$SymptomAnalysisPayload<ExtArgs> | null
     cropCycle: Prisma.$CropCyclePayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1045,6 +1138,7 @@ readonly fields: FieldLogFieldRefs;
  */
 export interface Prisma__FieldLogClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  symptomAnalysis<T extends Prisma.FieldLog$symptomAnalysisArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.FieldLog$symptomAnalysisArgs<ExtArgs>>): Prisma.Prisma__SymptomAnalysisClient<runtime.Types.Result.GetResult<Prisma.$SymptomAnalysisPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   cropCycle<T extends Prisma.CropCycleDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CropCycleDefaultArgs<ExtArgs>>): Prisma.Prisma__CropCycleClient<runtime.Types.Result.GetResult<Prisma.$CropCyclePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1481,6 +1575,25 @@ export type FieldLogDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many FieldLogs to delete.
    */
   limit?: number
+}
+
+/**
+ * FieldLog.symptomAnalysis
+ */
+export type FieldLog$symptomAnalysisArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SymptomAnalysis
+   */
+  select?: Prisma.SymptomAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SymptomAnalysis
+   */
+  omit?: Prisma.SymptomAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SymptomAnalysisInclude<ExtArgs> | null
+  where?: Prisma.SymptomAnalysisWhereInput
 }
 
 /**

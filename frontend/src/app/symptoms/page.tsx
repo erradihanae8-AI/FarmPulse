@@ -1,26 +1,98 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   lookupSymptoms,
+  saveSymptomAnalysis,
   type SymptomLookupResult,
 } from "@/services/ai";
+import {
+  getCropCycles,
+  type CropCycle,
+} from "@/services/cropCycles";
 
 export default function SymptomsPage() {
+  const [cropCycles, setCropCycles] = useState<CropCycle[]>([]);
+  const [selectedCycleId, setSelectedCycleId] = useState("");
+
   const [cropName, setCropName] = useState("");
   const [symptoms, setSymptoms] = useState("");
   const [growthStage, setGrowthStage] = useState("");
 
   const [result, setResult] = useState<SymptomLookupResult | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const [loadingCycles, setLoadingCycles] = useState(true);
+  const [loading, setLoading] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const [error, setError] = useState("");
+  const [saveError, setSaveError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [isSaved, setIsSaved] = useState(false);
+
+  // Load the user's crop cycles
+  useEffect(() => {
+    const loadCropCycles = async () => {
+      try {
+        setLoadingCycles(true);
+
+        const data = await getCropCycles();
+        setCropCycles(data);
+
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load crop cycles."
+        );
+      } finally {
+        setLoadingCycles(false);
+      }
+    };
+
+    loadCropCycles();
+  }, []);
+
+  // Get the selected crop cycle
+  const selectedCycle = cropCycles.find(
+    (cycle) => cycle.id === selectedCycleId
+  );
+
+  // Update crop name when the selected cycle changes
+  const handleCycleChange = (cycleId: string) => {
+    setSelectedCycleId(cycleId);
+
+    const cycle = cropCycles.find(
+      (item) => item.id === cycleId
+    );
+
+    setCropName(cycle?.cropName ?? "");
+
+    // A new cycle selection requires a new analysis
+    setResult(null);
+    setIsSaved(false);
+    setSuccess("");
+    setSaveError("");
+    setError("");
+  };
+
+  // Analyze symptoms
+  const handleSubmit = async (
+    e: FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     setError("");
+    setSaveError("");
+    setSuccess("");
     setResult(null);
+    setIsSaved(false);
+
+    if (!selectedCycleId || !cropName) {
+      setError("Please select a crop cycle first.");
+      return;
+    }
 
     try {
       setLoading(true);
@@ -28,10 +100,13 @@ export default function SymptomsPage() {
       const data = await lookupSymptoms({
         crop_name: cropName.trim(),
         symptoms: symptoms.trim(),
-        ...(growthStage ? { growth_stage: growthStage } : {}),
+        ...(growthStage
+          ? { growth_stage: growthStage }
+          : {}),
       });
 
       setResult(data);
+
     } catch (err) {
       setError(
         err instanceof Error
@@ -40,6 +115,42 @@ export default function SymptomsPage() {
       );
     } finally {
       setLoading(false);
+    }
+  };
+
+  // Save analysis in the database
+  const handleSave = async () => {
+    if (!result || !selectedCycle) {
+      setSaveError("Please analyze symptoms and select a crop cycle first.");
+      return;
+    }
+
+    try {
+      setSaving(true);
+      setSaveError("");
+      setSuccess("");
+
+      await saveSymptomAnalysis({
+        cropCycleId: selectedCycle.id,
+        cropName: selectedCycle.cropName,
+        symptoms: symptoms.trim(),
+        ...(growthStage
+          ? { growthStage }
+          : {}),
+        result,
+      });
+
+      setIsSaved(true);
+      setSuccess("Symptom analysis saved successfully!");
+
+    } catch (err) {
+      setSaveError(
+        err instanceof Error
+          ? err.message
+          : "Unable to save symptom analysis."
+      );
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -58,8 +169,9 @@ export default function SymptomsPage() {
           </h1>
 
           <p className="mt-3 max-w-2xl text-gray-600">
-            Describe the symptoms observed on your crop. Our AI assistant
-            will identify possible causes and suggest preliminary actions.
+            Describe the symptoms observed on your crop.
+            Our AI assistant will identify possible causes
+            and suggest preliminary actions.
           </p>
         </div>
 
@@ -71,26 +183,63 @@ export default function SymptomsPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
 
+            {/* Crop Cycle */}
+            <div>
+              <label
+                htmlFor="cropCycle"
+                className="mb-2 block text-sm font-medium text-gray-700"
+              >
+                Crop Cycle *
+              </label>
+
+              <select
+                id="cropCycle"
+                value={selectedCycleId}
+                onChange={(e) => handleCycleChange(e.target.value)}
+                required
+                disabled={loadingCycles}
+                className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100 disabled:opacity-60"
+              >
+                <option value="">
+                  {loadingCycles
+                    ? "Loading crop cycles..."
+                    : "Select a crop cycle"}
+                </option>
+
+                {cropCycles.map((cycle) => (
+                  <option key={cycle.id} value={cycle.id}>
+                    {cycle.plot.name} — {cycle.cropName} ({cycle.status})
+                  </option>
+                ))}
+              </select>
+
+              {!loadingCycles && cropCycles.length === 0 && (
+                <p className="mt-2 text-sm text-amber-700">
+                  No crop cycles found. Please create a crop cycle first.
+                </p>
+              )}
+            </div>
+
+            {/* Crop Name */}
             <div>
               <label
                 htmlFor="cropName"
                 className="mb-2 block text-sm font-medium text-gray-700"
               >
-                Crop Name *
+                Crop Name
               </label>
 
               <input
                 id="cropName"
                 type="text"
                 value={cropName}
-                onChange={(e) => setCropName(e.target.value)}
-                placeholder="Example: Tomato, Wheat, Olive..."
-                minLength={2}
-                required
-                className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none transition focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                readOnly
+                placeholder="Select a crop cycle first"
+                className="w-full rounded-lg border border-gray-300 bg-gray-100 px-4 py-3 text-sm text-gray-700 outline-none"
               />
             </div>
 
+            {/* Growth Stage */}
             <div>
               <label
                 htmlFor="growthStage"
@@ -102,10 +251,17 @@ export default function SymptomsPage() {
               <select
                 id="growthStage"
                 value={growthStage}
-                onChange={(e) => setGrowthStage(e.target.value)}
+                onChange={(e) => {
+                  setGrowthStage(e.target.value);
+                  setResult(null);
+                  setIsSaved(false);
+                  setSuccess("");
+                }}
                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-green-600 focus:ring-2 focus:ring-green-100"
               >
-                <option value="">Select growth stage (optional)</option>
+                <option value="">
+                  Select growth stage (optional)
+                </option>
                 <option value="Seedling">Seedling</option>
                 <option value="Vegetative">Vegetative</option>
                 <option value="Flowering">Flowering</option>
@@ -114,6 +270,7 @@ export default function SymptomsPage() {
               </select>
             </div>
 
+            {/* Symptoms */}
             <div>
               <label
                 htmlFor="symptoms"
@@ -125,7 +282,12 @@ export default function SymptomsPage() {
               <textarea
                 id="symptoms"
                 value={symptoms}
-                onChange={(e) => setSymptoms(e.target.value)}
+                onChange={(e) => {
+                  setSymptoms(e.target.value);
+                  setResult(null);
+                  setIsSaved(false);
+                  setSuccess("");
+                }}
                 placeholder="Describe what you observe: yellow leaves, brown spots, wilting..."
                 minLength={5}
                 required
@@ -146,7 +308,12 @@ export default function SymptomsPage() {
 
             <button
               type="submit"
-              disabled={loading}
+              disabled={
+                loading ||
+                loadingCycles ||
+                cropCycles.length === 0 ||
+                !selectedCycleId
+              }
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {loading ? "Analyzing symptoms..." : "Analyze Symptoms"}
@@ -166,6 +333,14 @@ export default function SymptomsPage() {
               <p className="mt-1 text-sm text-gray-500">
                 Possible explanations based on the information provided.
               </p>
+
+              {selectedCycle && (
+                <p className="mt-2 text-sm text-gray-600">
+                  Plot: <strong>{selectedCycle.plot.name}</strong>
+                  {" — "}
+                  Crop: <strong>{selectedCycle.cropName}</strong>
+                </p>
+              )}
             </div>
 
             {/* Possible Causes */}
@@ -222,7 +397,10 @@ export default function SymptomsPage() {
 
               <ul className="space-y-3">
                 {result.verification_steps?.map((step, index) => (
-                  <li key={index} className="flex gap-3 text-sm text-gray-700">
+                  <li
+                    key={index}
+                    className="flex gap-3 text-sm text-gray-700"
+                  >
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-bold text-green-700">
                       {index + 1}
                     </span>
@@ -240,7 +418,10 @@ export default function SymptomsPage() {
 
               <ul className="space-y-3">
                 {result.recommended_actions?.map((action, index) => (
-                  <li key={index} className="flex gap-3 text-sm text-gray-700">
+                  <li
+                    key={index}
+                    className="flex gap-3 text-sm text-gray-700"
+                  >
                     <span className="text-green-600">✓</span>
                     {action}
                   </li>
@@ -254,6 +435,44 @@ export default function SymptomsPage() {
                 <strong>Important notice:</strong> {result.disclaimer}
               </div>
             )}
+
+            {/* Save Analysis */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+              <h3 className="text-lg font-semibold text-gray-900">
+                Save Analysis
+              </h3>
+
+              <p className="mt-2 text-sm text-gray-600">
+                Save this analysis to the selected crop cycle.
+                It will then be available in the Agronomist Workspace.
+              </p>
+
+              {saveError && (
+                <div className="mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                  {saveError}
+                </div>
+              )}
+
+              {success && (
+                <div className="mt-4 rounded-lg border border-green-200 bg-green-50 p-4 text-sm text-green-700">
+                  {success}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={saving || isSaved || !selectedCycle}
+                className="mt-5 flex items-center justify-center gap-2 rounded-lg bg-green-700 px-6 py-3 font-semibold text-white transition hover:bg-green-800 disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {saving
+                  ? "Saving..."
+                  : isSaved
+                    ? "Analysis Saved"
+                    : "Save Analysis"}
+              </button>
+            </div>
+
           </section>
         )}
       </div>

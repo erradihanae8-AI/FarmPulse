@@ -84,3 +84,19 @@ export async function generateRecommendations(
 
   return response.result;
 }
+export interface SaveSymptomAnalysisInput {
+  cropCycleId: string;
+  cropName: string;
+  symptoms: string;
+  growthStage?: string;
+  result: SymptomLookupResult;
+}
+
+export async function saveSymptomAnalysis(
+  input: SaveSymptomAnalysisInput
+) {
+  return await apiRequest("/ai/symptoms/save", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
+}

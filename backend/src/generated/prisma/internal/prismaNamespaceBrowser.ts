@@ -55,7 +55,8 @@ export const ModelName = {
   Plot: 'Plot',
   CropCycle: 'CropCycle',
   FieldLog: 'FieldLog',
-  RiskAlert: 'RiskAlert'
+  RiskAlert: 'RiskAlert',
+  SymptomAnalysis: 'SymptomAnalysis'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -141,6 +142,21 @@ export const RiskAlertScalarFieldEnum = {
 export type RiskAlertScalarFieldEnum = (typeof RiskAlertScalarFieldEnum)[keyof typeof RiskAlertScalarFieldEnum]
 
 
+export const SymptomAnalysisScalarFieldEnum = {
+  id: 'id',
+  cropName: 'cropName',
+  symptoms: 'symptoms',
+  growthStage: 'growthStage',
+  result: 'result',
+  createdAt: 'createdAt',
+  userId: 'userId',
+  cropCycleId: 'cropCycleId',
+  fieldLogId: 'fieldLogId'
+} as const
+
+export type SymptomAnalysisScalarFieldEnum = (typeof SymptomAnalysisScalarFieldEnum)[keyof typeof SymptomAnalysisScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -155,6 +171,13 @@ export const NullableJsonNullValueInput = {
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
 export const QueryMode = {

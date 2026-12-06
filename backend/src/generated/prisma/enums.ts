@@ -31,7 +31,8 @@ export const LogType = {
   PLANTING: 'PLANTING',
   IRRIGATION: 'IRRIGATION',
   INPUT: 'INPUT',
-  HARVEST: 'HARVEST'
+  HARVEST: 'HARVEST',
+  SYMPTOM: 'SYMPTOM'
 } as const
 
 export type LogType = (typeof LogType)[keyof typeof LogType]

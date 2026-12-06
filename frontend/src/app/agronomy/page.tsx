@@ -14,6 +14,10 @@ import {
   ChevronRight,
   Loader2,
   ArrowLeft,
+  ClipboardList,
+  Microscope,
+  CheckCircle2,
+  Lightbulb,
 } from "lucide-react";
 
 import {
@@ -127,7 +131,7 @@ export default function AgronomyPage() {
   return (
     <div className="min-h-screen bg-[#f5f8f4]">
       <main className="max-w-7xl mx-auto p-6 lg:p-10">
-
+        {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
           <div>
             <Link
@@ -226,6 +230,7 @@ export default function AgronomyPage() {
                   key={farmer.id}
                   className="border border-gray-100 rounded-xl overflow-hidden"
                 >
+                  {/* Farmer header */}
                   <button
                     onClick={() => toggleFarmer(farmer.id)}
                     className="w-full flex items-center justify-between p-5 text-left hover:bg-[#f8fbf7]"
@@ -255,6 +260,7 @@ export default function AgronomyPage() {
                     )}
                   </button>
 
+                  {/* Farmer details */}
                   {expanded && (
                     <div className="bg-[#f8fbf7] border-t p-5 space-y-4">
                       {farmer.plots.length === 0 && (
@@ -268,6 +274,7 @@ export default function AgronomyPage() {
                           key={plot.id}
                           className="bg-white rounded-xl border p-4"
                         >
+                          {/* Plot information */}
                           <div className="flex flex-col sm:flex-row sm:justify-between gap-2">
                             <div>
                               <h4 className="font-semibold text-[#245538]">
@@ -283,6 +290,7 @@ export default function AgronomyPage() {
                             </span>
                           </div>
 
+                          {/* Crop cycles */}
                           <div className="mt-4">
                             <p className="text-sm font-semibold text-gray-700 mb-3">
                               Crop Cycles ({plot.cropCycles.length})
@@ -294,70 +302,305 @@ export default function AgronomyPage() {
                               </p>
                             )}
 
-                            <div className="space-y-3">
-                              {plot.cropCycles.map((cycle) => (
-                                <div
-                                  key={cycle.id}
-                                  className="border-l-4 border-green-500 pl-4 py-2"
-                                >
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <span className="font-medium text-gray-800">
-                                      {cycle.cropName}
-                                    </span>
+                            <div className="space-y-4">
+                              {plot.cropCycles.map((cycle) => {
+                                const analyses = cycle.symptomAnalyses ?? [];
 
-                                    <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">
-                                      {cycle.status}
-                                    </span>
-                                  </div>
+                                return (
+                                  <div
+                                    key={cycle.id}
+                                    className="border-l-4 border-green-500 pl-4 py-2"
+                                  >
+                                    {/* Cycle information */}
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      <span className="font-medium text-gray-800">
+                                        {cycle.cropName}
+                                      </span>
 
-                                  <p className="text-xs text-gray-500 mt-1">
-                                    Started:{" "}
-                                    {new Date(
-                                      cycle.startDate
-                                    ).toLocaleDateString()}
-                                  </p>
-
-                                  <div className="flex flex-wrap gap-4 mt-2 text-xs text-gray-500">
-                                    <span>
-                                      {cycle.fieldLogs.length} recent log(s)
-                                    </span>
-                                    <span>
-                                      {cycle.riskAlerts.filter(
-                                        (alert) => alert.status === "OPEN"
-                                      ).length}{" "}
-                                      open alert(s)
-                                    </span>
-                                  </div>
-
-                                  {cycle.riskAlerts.length > 0 && (
-                                    <div className="mt-3 space-y-2">
-                                      {cycle.riskAlerts.map((alert) => (
-                                        <div
-                                          key={alert.id}
-                                          className="flex items-start gap-2 text-sm"
-                                        >
-                                          <AlertTriangle
-                                            size={16}
-                                            className={
-                                              alert.level === "HIGH_RISK"
-                                                ? "text-red-500 mt-0.5"
-                                                : "text-amber-500 mt-0.5"
-                                            }
-                                          />
-                                          <div>
-                                            <p className="text-gray-700 font-medium">
-                                              {alert.title}
-                                            </p>
-                                            <p className="text-xs text-gray-500">
-                                              {alert.level} · {alert.status}
-                                            </p>
-                                          </div>
-                                        </div>
-                                      ))}
+                                      <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-800">
+                                        {cycle.status}
+                                      </span>
                                     </div>
-                                  )}
-                                </div>
-                              ))}
+
+                                    <p className="text-xs text-gray-500 mt-1">
+                                      Started:{" "}
+                                      {new Date(
+                                        cycle.startDate
+                                      ).toLocaleDateString()}
+                                    </p>
+
+                                    <div className="flex flex-wrap gap-4 mt-2 text-xs text-gray-500">
+                                      <span>
+                                        {cycle.fieldLogs.length} recent log(s)
+                                      </span>
+
+                                      <span>
+                                        {cycle.riskAlerts.filter(
+                                          (alert) => alert.status === "OPEN"
+                                        ).length}{" "}
+                                        open alert(s)
+                                      </span>
+
+                                      <span>
+                                        {analyses.length} symptom analysis/analyses
+                                      </span>
+                                    </div>
+
+                                    {/* Risk alerts */}
+                                    {cycle.riskAlerts.length > 0 && (
+                                      <div className="mt-3 space-y-2">
+                                        <p className="text-xs font-semibold text-gray-600">
+                                          Risk Alerts
+                                        </p>
+
+                                        {cycle.riskAlerts.map((alert) => (
+                                          <div
+                                            key={alert.id}
+                                            className="flex items-start gap-2 text-sm"
+                                          >
+                                            <AlertTriangle
+                                              size={16}
+                                              className={
+                                                alert.level === "HIGH_RISK"
+                                                  ? "text-red-500 mt-0.5"
+                                                  : "text-amber-500 mt-0.5"
+                                              }
+                                            />
+
+                                            <div>
+                                              <p className="text-gray-700 font-medium">
+                                                {alert.title}
+                                              </p>
+                                              <p className="text-xs text-gray-500">
+                                                {alert.level} · {alert.status}
+                                              </p>
+                                              <p className="text-xs text-gray-500 mt-1">
+                                                {alert.message}
+                                              </p>
+                                            </div>
+                                          </div>
+                                        ))}
+                                      </div>
+                                    )}
+
+                                    {/* Symptom analysis history */}
+                                    <div className="mt-5">
+                                      <div className="flex items-center gap-2 mb-3">
+                                        <Microscope
+                                          size={18}
+                                          className="text-[#39754c]"
+                                        />
+                                        <h5 className="font-semibold text-sm text-[#245538]">
+                                          Symptom Analysis History
+                                        </h5>
+                                      </div>
+
+                                      {analyses.length === 0 ? (
+                                        <div className="bg-gray-50 border border-gray-100 rounded-lg p-3">
+                                          <p className="text-xs text-gray-500">
+                                            No symptom analyses have been
+                                            submitted for this crop cycle.
+                                          </p>
+                                        </div>
+                                      ) : (
+                                        <div className="space-y-4">
+                                          {analyses.map((analysis) => (
+                                            <div
+                                              key={analysis.id}
+                                              className="bg-white border border-green-100 rounded-xl p-4 shadow-sm"
+                                            >
+                                              {/* Analysis header */}
+                                              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                                <div className="flex items-center gap-2">
+                                                  <ClipboardList
+                                                    size={17}
+                                                    className="text-[#39754c]"
+                                                  />
+                                                  <span className="font-semibold text-sm text-gray-800">
+                                                    {analysis.cropName} Analysis
+                                                  </span>
+                                                </div>
+
+                                                <span className="text-xs text-gray-400">
+                                                  {new Date(
+                                                    analysis.createdAt
+                                                  ).toLocaleString()}
+                                                </span>
+                                              </div>
+
+                                              {/* Reported symptoms */}
+                                              <div className="mt-4">
+                                                <p className="text-xs font-semibold text-gray-600 mb-1">
+                                                  Reported Symptoms
+                                                </p>
+                                                <p className="text-sm text-gray-700 whitespace-pre-wrap">
+                                                  {analysis.symptoms}
+                                                </p>
+                                              </div>
+
+                                              {/* Growth stage */}
+                                              {analysis.growthStage && (
+                                                <div className="mt-3">
+                                                  <p className="text-xs font-semibold text-gray-600">
+                                                    Growth Stage
+                                                  </p>
+                                                  <p className="text-sm text-gray-700 mt-1">
+                                                    {analysis.growthStage}
+                                                  </p>
+                                                </div>
+                                              )}
+
+                                              {/* Possible causes */}
+                                              <div className="mt-4">
+                                                <div className="flex items-center gap-2 mb-2">
+                                                  <AlertTriangle
+                                                    size={16}
+                                                    className="text-amber-500"
+                                                  />
+                                                  <p className="text-xs font-semibold text-gray-700">
+                                                    Possible Causes
+                                                  </p>
+                                                </div>
+
+                                                {analysis.result?.possible_causes &&
+                                                analysis.result.possible_causes.length >
+                                                  0 ? (
+                                                  <div className="space-y-3">
+                                                    {analysis.result.possible_causes.map(
+                                                      (cause, index) => (
+                                                        <div
+                                                          key={index}
+                                                          className="bg-amber-50 rounded-lg p-3"
+                                                        >
+                                                          <div className="flex flex-wrap items-center justify-between gap-2">
+                                                            <p className="text-sm font-semibold text-gray-800">
+                                                              {cause.name}
+                                                            </p>
+                                                            <span className="text-xs px-2 py-1 rounded-full bg-amber-100 text-amber-800">
+                                                              {cause.likelihood}
+                                                            </span>
+                                                          </div>
+
+                                                          <p className="text-sm text-gray-600 mt-2">
+                                                            {cause.explanation}
+                                                          </p>
+
+                                                          {cause.distinguishing_signs?.length >
+                                                            0 && (
+                                                            <div className="mt-3">
+                                                              <p className="text-xs font-semibold text-gray-600 mb-1">
+                                                                Signs to verify
+                                                              </p>
+                                                              <ul className="list-disc pl-5 space-y-1">
+                                                                {cause.distinguishing_signs.map(
+                                                                  (sign, index) => (
+                                                                    <li
+                                                                      key={index}
+                                                                      className="text-xs text-gray-600"
+                                                                    >
+                                                                      {sign}
+                                                                    </li>
+                                                                  )
+                                                                )}
+                                                              </ul>
+                                                            </div>
+                                                          )}
+                                                        </div>
+                                                      )
+                                                    )}
+                                                  </div>
+                                                ) : (
+                                                  <p className="text-xs text-gray-400">
+                                                    No possible causes provided.
+                                                  </p>
+                                                )}
+                                              </div>
+
+                                              {/* Verification steps */}
+                                              {analysis.result?.verification_steps &&
+                                                analysis.result.verification_steps
+                                                  .length > 0 && (
+                                                  <div className="mt-4">
+                                                    <div className="flex items-center gap-2 mb-2">
+                                                      <CheckCircle2
+                                                        size={16}
+                                                        className="text-blue-600"
+                                                      />
+                                                      <p className="text-xs font-semibold text-gray-700">
+                                                        Verification Steps
+                                                      </p>
+                                                    </div>
+
+                                                    <ul className="list-disc pl-5 space-y-1">
+                                                      {analysis.result.verification_steps.map(
+                                                        (step, index) => (
+                                                          <li
+                                                            key={index}
+                                                            className="text-sm text-gray-600"
+                                                          >
+                                                            {step}
+                                                          </li>
+                                                        )
+                                                      )}
+                                                    </ul>
+                                                  </div>
+                                                )}
+
+                                              {/* Recommended actions */}
+                                              {analysis.result?.recommended_actions &&
+                                                analysis.result.recommended_actions
+                                                  .length > 0 && (
+                                                  <div className="mt-4">
+                                                    <div className="flex items-center gap-2 mb-2">
+                                                      <Lightbulb
+                                                        size={16}
+                                                        className="text-[#39754c]"
+                                                      />
+                                                      <p className="text-xs font-semibold text-gray-700">
+                                                        Recommended Actions
+                                                      </p>
+                                                    </div>
+
+                                                    <ul className="list-disc pl-5 space-y-1">
+                                                      {analysis.result.recommended_actions.map(
+                                                        (action, index) => (
+                                                          <li
+                                                            key={index}
+                                                            className="text-sm text-gray-600"
+                                                          >
+                                                            {action}
+                                                          </li>
+                                                        )
+                                                      )}
+                                                    </ul>
+                                                  </div>
+                                                )}
+
+                                              {/* Disclaimer */}
+                                              {analysis.result?.disclaimer && (
+                                                <div className="mt-4 bg-blue-50 border border-blue-100 rounded-lg p-3">
+                                                  <p className="text-xs font-semibold text-blue-800">
+                                                    Important Note
+                                                  </p>
+                                                  <p className="text-xs text-blue-700 mt-1">
+                                                    {analysis.result.disclaimer}
+                                                  </p>
+                                                </div>
+                                              )}
+
+                                              <p className="text-xs text-gray-400 mt-4">
+                                                AI-generated suggestions only.
+                                                They are not a confirmed
+                                                agronomic diagnosis.
+                                              </p>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      )}
+                                    </div>
+                                  </div>
+                                );
+                              })}
                             </div>
                           </div>
                         </div>
