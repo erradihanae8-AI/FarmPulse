@@ -67,43 +67,52 @@ export default function RegisterPage() {
 
       <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg md:grid-cols-2">
 
-        {/* Left Section */}
-        <div className="flex flex-col justify-center bg-green-800 p-8 text-white sm:p-12">
+       {/* Left Section */}
+<div
+  className="relative flex flex-col justify-center overflow-hidden bg-cover bg-center p-8 text-white sm:p-12"
+  style={{
+    backgroundImage: "url('https://tse3.mm.bing.net/th/id/OIP.iApz4q3jXskpPnrLBpna7QHaEa?r=0&pid=Api&h=220&P=0')",
+  }}
+>
+  {/* Dark Green Overlay */}
+  <div className="absolute inset-0 bg-green-950/75"></div>
 
-          <div className="mb-10">
-            <h1 className="text-3xl font-bold">
-              FarmPulse
-            </h1>
+  {/* Content */}
+  <div className="relative z-10">
 
-            <p className="mt-2 text-sm text-green-100">
-              Crop Log & Agritech Advisory Hub
-            </p>
-          </div>
+    <div className="mb-10">
+      <h1 className="text-3xl font-bold tracking-tight">
+        FarmPulse
+      </h1>
 
-          <div>
-            <h2 className="text-3xl font-bold leading-tight">
-              Grow smarter with FarmPulse.
-            </h2>
+    
+    </div>
 
-            <p className="mt-5 leading-7 text-green-100">
-              Create your account and start managing your
-              agricultural activities with a smarter,
-              more organized platform.
-            </p>
-          </div>
+    <div>
+      <h2 className="text-3xl font-bold leading-tight">
+        Grow smarter with FarmPulse.
+      </h2>
 
-          <div className="mt-10 space-y-4 text-sm text-green-100">
-            <p>✓ Manage your agricultural plots</p>
-            <p>✓ Monitor your crop cycles</p>
-            <p>✓ Track field operations</p>
-            <p>✓ Manage agricultural risk alerts</p>
-          </div>
+      <p className="mt-5 leading-7 text-green-100">
+        Create your account and start managing your
+        agricultural activities with a smarter,
+        more organized platform.
+      </p>
+    </div>
 
-          <p className="mt-12 text-xs text-green-200">
-            FarmPulse
-          </p>
+    <div className="mt-10 space-y-4 text-sm text-green-100">
+      <p>✓ Manage your agricultural plots</p>
+      <p>✓ Monitor your crop cycles</p>
+      <p>✓ Track field operations</p>
+      <p>✓ Manage agricultural risk alerts</p>
+    </div>
 
-        </div>
+    <p className="mt-12 text-xs text-green-200">
+      FarmPulse © 2026
+    </p>
+
+  </div>
+</div>
 
         {/* Right Section */}
         <div className="flex flex-col justify-center p-8 sm:p-12">

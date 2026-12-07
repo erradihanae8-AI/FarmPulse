@@ -58,40 +58,47 @@ export default function LoginPage() {
       <div className="grid w-full max-w-5xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg md:grid-cols-2">
 
         {/* Left Section */}
-        <div className="flex flex-col justify-center bg-green-800 p-8 text-white sm:p-12">
-          <div className="mb-10">
-            <h1 className="text-3xl font-bold tracking-tight">
-              FarmPulse
-            </h1>
+<div
+  className="relative flex flex-col justify-center overflow-hidden bg-cover bg-center p-8 text-white sm:p-12"
+  style={{
+    backgroundImage: "url('https://tse2.mm.bing.net/th/id/OIP.gI9FRkEsTAcKDMS6XHOU6gHaE3?r=0&pid=Api&h=220&P=0')",
+  }}
+>
+  {/* Dark Overlay */}
+  <div className="absolute inset-0 bg-green-950/75"></div>
 
-            <p className="mt-2 text-sm text-green-100">
-              Crop Log & Agritech Advisory Hub
-            </p>
-          </div>
+  {/* Content */}
+  <div className="relative z-10">
+    <div className="mb-10">
+      <h1 className="text-3xl font-bold tracking-tight">
+        FarmPulse
+      </h1>
+    </div>
 
-          <div>
-            <h2 className="text-3xl font-bold leading-tight">
-              Smart farming starts here.
-            </h2>
+    <div>
+      <h2 className="text-3xl font-bold leading-tight">
+        Smart farming starts here.
+      </h2>
 
-            <p className="mt-5 leading-7 text-green-100">
-              Manage your agricultural plots, monitor crop cycles,
-              track field operations and stay informed about
-              potential agricultural risks.
-            </p>
-          </div>
+      <p className="mt-5 leading-7 text-green-100">
+        Manage your agricultural plots, monitor crop cycles,
+        track field operations and stay informed about
+        potential agricultural risks.
+      </p>
+    </div>
 
-          <div className="mt-10 space-y-4 text-sm text-green-100">
-            <p>✓ Manage your farm plots</p>
-            <p>✓ Track planting and irrigation activities</p>
-            <p>✓ Monitor agricultural risk alerts</p>
-            <p>✓ Make better farming decisions</p>
-          </div>
+    <div className="mt-10 space-y-4 text-sm text-green-100">
+      <p>✓ Manage your farm plots</p>
+      <p>✓ Track planting and irrigation activities</p>
+      <p>✓ Monitor agricultural risk alerts</p>
+      <p>✓ Make better farming decisions</p>
+    </div>
 
-          <p className="mt-12 text-xs text-green-200">
-            FarmPulse © {currentYear ?? 2026}
-          </p>
-        </div>
+    <p className="mt-12 text-xs text-green-200">
+      FarmPulse © {currentYear ?? 2026}
+    </p>
+  </div>
+</div>
 
         {/* Right Section */}
         <div className="flex flex-col justify-center p-8 sm:p-12">
