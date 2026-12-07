@@ -45,7 +45,7 @@ The platform centralizes agricultural data and integrates AI-powered features fo
 Clone the repository:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git https://github.com/erradihanae8-AI/FarmPulse
 cd FarmPulse
 ```
 
