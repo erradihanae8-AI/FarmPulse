@@ -39,17 +39,20 @@ enum AlertStatus {
   RESOLVED
 }
 
+
 model User {
   id              String            @id @default(uuid())
   name            String
   email           String            @unique
   passwordHash    String
   role            Role              @default(GROWER)
+  isActive        Boolean           @default(true)
   createdAt       DateTime          @default(now())
-  symptomAnalyses SymptomAnalysis[]
 
-  plots Plot[]
+  symptomAnalyses SymptomAnalysis[]
+  plots           Plot[]
 }
+
 
 model Plot {
   id        String   @id @default(uuid())

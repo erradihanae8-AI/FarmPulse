@@ -344,7 +344,7 @@ export default function CropCyclesPage() {
             </Link>
 
             <Link
-              href="/risk-alerts"
+              href="/alerts"
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-600 hover:bg-gray-100"
             >
               <AlertTriangle size={19} />
@@ -352,7 +352,7 @@ export default function CropCyclesPage() {
             </Link>
 
             <Link
-              href="/symptom-lookup"
+              href="/symptoms"
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-gray-600 hover:bg-gray-100"
             >
               <BrainCircuit size={19} />

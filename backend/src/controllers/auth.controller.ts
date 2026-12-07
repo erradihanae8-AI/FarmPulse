@@ -108,6 +108,11 @@ export const login = async (req: Request, res: Response) => {
         message: "Invalid email or password"
       });
     }
+    if (!user.isActive) {
+  return res.status(403).json({
+    message: "Your account has been deactivated. Contact the administrator.",
+  });
+}
 
     // 3. Compare passwords
     const isPasswordValid = await bcrypt.compare(

@@ -23,6 +23,7 @@ import {
   Package,
   BarChart3,
   Users,
+  ShieldCheck,
 } from "lucide-react";
 
 import {
@@ -52,8 +53,9 @@ export default function Home() {
   // Prevent server/client hydration mismatch
   const [mounted, setMounted] = useState(false);
 
-  // Role-based access to Agronomy Workspace
+  // Role-based access
   const [canAccessAgronomy, setCanAccessAgronomy] = useState(false);
+  const [canAccessAdmin, setCanAccessAdmin] = useState(false);
 
   const [dashboardStats, setDashboardStats] =
     useState<DashboardStats | null>(null);
@@ -79,24 +81,30 @@ export default function Home() {
   const [fieldLogsLoading, setFieldLogsLoading] = useState(true);
   const [fieldLogsError, setFieldLogsError] = useState("");
 
-  // Run only in the browser after hydration
-  // Read the authenticated user's role
+  // Read authenticated user's role after hydration
   useEffect(() => {
     setMounted(true);
 
     try {
       const storedUser = localStorage.getItem("farmPulseUser");
 
-      if (storedUser) {
-        const user = JSON.parse(storedUser);
-
-        setCanAccessAgronomy(
-          user.role === "ADMIN" || user.role === "AGRONOMIST"
-        );
+      if (!storedUser) {
+        setCanAccessAgronomy(false);
+        setCanAccessAdmin(false);
+        return;
       }
+
+      const user = JSON.parse(storedUser);
+
+      setCanAccessAgronomy(
+        user.role === "ADMIN" || user.role === "AGRONOMIST"
+      );
+
+      setCanAccessAdmin(user.role === "ADMIN");
     } catch (error) {
       console.error("Unable to read user information:", error);
       setCanAccessAgronomy(false);
+      setCanAccessAdmin(false);
     }
   }, []);
 
@@ -329,6 +337,8 @@ export default function Home() {
         return "Input";
       case "HARVEST":
         return "Harvest";
+      case "SYMPTOM":
+        return "Symptom";
       default:
         return type;
     }
@@ -480,7 +490,7 @@ export default function Home() {
               <AlertTriangle size={19} /> Risk Alerts
             </a>
 
-            {/* Agronomy Workspace - ADMIN and AGRONOMIST only */}
+            {/* Agronomy Workspace - ADMIN and AGRONOMIST */}
             {canAccessAgronomy && (
               <a
                 href="/agronomy"
@@ -488,6 +498,17 @@ export default function Home() {
               >
                 <Users size={19} />
                 Agronomy Workspace
+              </a>
+            )}
+
+            {/* Admin Workspace - ADMIN only */}
+            {canAccessAdmin && (
+              <a
+                href="/admin"
+                className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm text-green-100 hover:bg-[#2c6043]"
+              >
+                <ShieldCheck size={19} />
+                Admin Workspace
               </a>
             )}
           </nav>
